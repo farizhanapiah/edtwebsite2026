@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import YouTubeEmbed from '@/components/YouTubeEmbed'
+import { SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'New Balance Grey Day | AR + Immersive Room',
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   },
 }
 
-const URL_BASE = 'https://weareedt.com'
+const URL_BASE = SITE_URL
 const PAGE_URL = `${URL_BASE}/work/new-balance-grey-day`
 
 const breadcrumbSchema = {

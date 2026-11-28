@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Careers & Internships at EDT | Join Malaysia\'s Immersive Tech Studio',
@@ -15,8 +16,8 @@ const careersBreadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://weareedt.com' },
-    { '@type': 'ListItem', position: 2, name: 'Careers', item: 'https://weareedt.com/careers' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Careers', item: `${SITE_URL}/careers` },
   ],
 }
 

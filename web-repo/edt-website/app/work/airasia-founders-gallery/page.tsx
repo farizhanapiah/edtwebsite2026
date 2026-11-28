@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import YouTubeEmbed from '@/components/YouTubeEmbed'
+import { SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: "AirAsia Founders' Gallery | Interactive Installation",
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   },
 }
 
-const URL_BASE = 'https://weareedt.com'
+const URL_BASE = SITE_URL
 const PAGE_URL = `${URL_BASE}/work/airasia-founders-gallery`
 
 const breadcrumbSchema = {

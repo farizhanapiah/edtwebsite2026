@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getLivePosts } from '@/lib/blog'
+import { SITE_URL } from '@/lib/seo'
 
-const SITE_URL = 'https://weareedt.com'
 
 export const revalidate = 3600
 

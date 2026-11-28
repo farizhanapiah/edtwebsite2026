@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import FormspreeForm from '@/components/FormspreeForm'
+import { SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Contact EDT | Get a Quote for AR VR & Immersive Experiences Malaysia',
@@ -16,23 +17,23 @@ const contactBreadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://weareedt.com' },
-    { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://weareedt.com/contact' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Contact', item: `${SITE_URL}/contact` },
   ],
 }
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
-  '@id': 'https://weareedt.com/#localbusiness',
+  '@id': `${SITE_URL}/#localbusiness`,
   name: 'Experiential Design Team',
   alternateName: 'EDT',
   legalName: 'Adticles Sdn Bhd',
   description:
     'Malaysia immersive tech studio delivering AR, VR, MR, AI avatar and interactive installation experiences.',
-  url: 'https://weareedt.com',
+  url: SITE_URL,
   telephone: '+60364115361',
-  image: 'https://weareedt.com/favicon/web-app-manifest-512x512.png',
+  image: `${SITE_URL}/favicon/web-app-manifest-512x512.png`,
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'A-3-13 Centrio Pantai Hillpark, Jalan Pantai Murni',

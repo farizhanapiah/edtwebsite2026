@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import HeroShowreel from '@/components/HeroShowreel'
 import FormspreeForm from '@/components/FormspreeForm'
+import { SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'EDT | Immersive AR VR MR Experiences & AI Avatars Malaysia',
@@ -18,12 +19,12 @@ export const metadata: Metadata = {
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  '@id': 'https://weareedt.com/#organization',
+  '@id': `${SITE_URL}/#organization`,
   name: 'Experiential Design Team',
   alternateName: 'EDT',
   legalName: 'Adticles Sdn Bhd',
-  url: 'https://weareedt.com',
-  logo: 'https://weareedt.com/favicon/web-app-manifest-512x512.png',
+  url: SITE_URL,
+  logo: `${SITE_URL}/favicon/web-app-manifest-512x512.png`,
   telephone: '+60364115361',
   address: {
     '@type': 'PostalAddress',
@@ -51,13 +52,13 @@ const organizationSchema = {
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  '@id': 'https://weareedt.com/#website',
-  url: 'https://weareedt.com',
+  '@id': `${SITE_URL}/#website`,
+  url: SITE_URL,
   name: 'Experiential Design Team',
   description:
     "Malaysia's leading experiential technology studio. AR, VR, MR, AI holograms and immersive activations.",
   inLanguage: 'en-MY',
-  publisher: { '@id': 'https://weareedt.com/#organization' },
+  publisher: { '@id': `${SITE_URL}/#organization` },
 }
 
 // ─── Data ────────────────────────────────────────────────────────────────────

@@ -1,11 +1,12 @@
+import { SITE_URL } from '@/lib/seo'
 export const ORGANIZATION_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Experiential Design Team',
   alternateName: 'EDT',
   legalName: 'Adticles Sdn Bhd',
-  url: 'https://weareedt.com',
-  logo: 'https://weareedt.com/images/edt-logo.png',
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/edt-logo.png`,
   description:
     "Malaysia's leading creative technology studio specializing in AR, VR, MR, AI avatars, projection mapping, and immersive digital experiences.",
   foundingLocation: { '@type': 'Place', name: 'Kuala Lumpur, Malaysia' },
@@ -52,8 +53,8 @@ export const LOCAL_BUSINESS_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'Experiential Design Team (EDT)',
-  image: 'https://weareedt.com/images/edt-office.jpg',
-  url: 'https://weareedt.com',
+  image: `${SITE_URL}/images/edt-office.jpg`,
+  url: SITE_URL,
   telephone: '+60364115361',
   address: {
     '@type': 'PostalAddress',
@@ -91,6 +92,6 @@ export const generateBreadcrumbSchema = (items: { name: string; url: string }[])
     '@type': 'ListItem',
     position: index + 1,
     name: item.name,
-    item: `https://weareedt.com${item.url}`,
+    item: `${SITE_URL}${item.url}`,
   })),
 });

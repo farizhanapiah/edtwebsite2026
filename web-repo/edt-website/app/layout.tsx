@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import SiteChrome from '@/components/layout/SiteChrome'
+import { SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: {
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   },
   description:
     "Malaysia's leading experiential technology studio. AR, VR, MR, AI holograms and immersive activations for brands, events, tourism and government across Southeast Asia.",
-  metadataBase: new URL('https://weareedt.com'),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: '/',
     languages: {
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_MY',
-    url: 'https://weareedt.com',
+    url: SITE_URL,
     siteName: 'Experiential Design Team',
     title: 'EDT | Immersive AR VR MR Experiences & AI Avatars Malaysia',
     description:
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
   },
   manifest: '/favicon/site.webmanifest',
   applicationName: 'Experiential Design Team',
-  authors: [{ name: 'Experiential Design Team', url: 'https://weareedt.com' }],
+  authors: [{ name: 'Experiential Design Team', url: SITE_URL }],
   creator: 'Experiential Design Team',
   publisher: 'Experiential Design Team',
   category: 'Creative Technology',

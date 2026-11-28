@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/seo'
 import { Resend } from 'resend'
 import type { Application } from '@/lib/types'
 
@@ -32,7 +33,7 @@ export async function sendApplicationNotification(
     return
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://weareedt.com'
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL
   const typeLabel =
     application.applicant_type === 'intern' ? 'Internship' : 'Full-time'
 
