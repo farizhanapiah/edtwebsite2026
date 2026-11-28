@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: 'Education & VR Training Malaysia | Immersive Learning',
   description:
     'EDT builds VR training simulations and MR educational modules that improve safety, comprehension, and knowledge retention for Malaysian institutions.',
+  alternates: { canonical: '/industries/education' },
 }
 
 export default function EducationPage() {

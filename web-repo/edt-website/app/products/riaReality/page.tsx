@@ -4,6 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'RiaReality | Mixed Reality Platform Malaysia | MR Games & Education',
   description: "RiaReality is EDT's Mixed Reality platform for physical spaces. MR games, education, real estate visualization, and heritage experiences — no headset required.",
+  alternates: { canonical: '/products/riaReality' },
 }
 
 const experienceCatalogue = [

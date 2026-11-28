@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: 'Tourism & Heritage Immersive Experiences Malaysia | AR Heritage',
   description:
     'EDT brings historical sites, cultural landmarks, and tourism attractions to life with AR, VR, and AI avatars for domestic and international visitors.',
+  alternates: { canonical: '/industries/tourism-heritage' },
 }
 
 export default function TourismHeritagePage() {

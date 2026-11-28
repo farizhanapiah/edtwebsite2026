@@ -11,13 +11,9 @@ export const metadata: Metadata = {
   description:
     "Malaysia's leading experiential technology studio. AR, VR, MR, AI holograms and immersive activations for brands, events, tourism and government across Southeast Asia.",
   metadataBase: new URL(SITE_URL),
-  alternates: {
-    canonical: '/',
-    languages: {
-      'en-MY': '/',
-      'x-default': '/',
-    },
-  },
+  // No site-wide canonical, hreflang or og:url here: child pages inherit
+  // these, so a value set here would point every page at the homepage. Each
+  // page sets its own canonical (alternates.canonical).
   robots: {
     index: true,
     follow: true,
@@ -32,16 +28,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_MY',
-    url: SITE_URL,
     siteName: 'Experiential Design Team',
-    title: 'EDT | Immersive AR VR MR Experiences & AI Avatars Malaysia',
-    description:
-      "Malaysia's leading experiential technology studio. AR, VR, MR, AI holograms and immersive activations for brands, events, tourism and government.",
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'EDT | Immersive AR VR MR Experiences',
-    description: "Malaysia's leading experiential technology studio.",
   },
   icons: {
     icon: [

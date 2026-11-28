@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: 'Virtual Production Malaysia | ARVENA | Unreal Engine Live Events',
   description:
     'Virtual production with Unreal Engine backgrounds for live streaming, branded content, and panel shows in Malaysia. No physical set needed — just ARVENA.',
+  alternates: { canonical: '/services/virtual-production' },
 }
 
 const arvenaCapabilities = [

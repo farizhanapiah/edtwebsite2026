@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: 'Healthcare & Wellness VR Experiences Malaysia | WayangMind',
   description:
     'EDT builds VR therapy environments, wellness platforms, and immersive experiences that advance mental health for Malaysian healthcare providers.',
+  alternates: { canonical: '/industries/healthcare-wellness' },
 }
 
 export default function HealthcareWellnessPage() {

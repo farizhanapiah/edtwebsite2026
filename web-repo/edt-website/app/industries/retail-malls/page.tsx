@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: 'Retail & Mall Immersive Experiences Malaysia | AI Photobooth & AR',
   description:
     'EDT increases dwell time, engagement, and social sharing for Malaysian shopping malls and retail brands with AI photobooths and interactive AR.',
+  alternates: { canonical: '/industries/retail-malls' },
 }
 
 export default function RetailMallsPage() {

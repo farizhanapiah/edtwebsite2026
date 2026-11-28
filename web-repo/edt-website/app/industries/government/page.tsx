@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: 'Government & GovTech Immersive Experiences Malaysia',
   description:
     "EDT builds digital transformation and public engagement experiences aligned with Malaysia's national digital agenda — for MCMC, MDEC, and government agencies.",
+  alternates: { canonical: '/industries/government' },
 }
 
 export default function GovernmentPage() {

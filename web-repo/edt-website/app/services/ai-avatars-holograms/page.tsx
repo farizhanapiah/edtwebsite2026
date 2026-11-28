@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: 'AI Hologram Avatar Malaysia | Hoomans.ai',
   description:
     "AI-powered holographic avatars for exhibitions, events, and customer service. Intelligent, branded, and deployed on 86\" Stellarlink holographic displays across Malaysia.",
+  alternates: { canonical: '/services/ai-avatars-holograms' },
 }
 
 const offerings = [

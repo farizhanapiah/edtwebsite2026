@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: 'AR VR MR Development Malaysia | EDT Immersive Tech Studio',
   description:
     "Malaysia's leading AR, VR, and Mixed Reality development studio. From WebAR brand activations to full VR simulations — built in Unity and Unreal Engine.",
+  alternates: { canonical: '/services/ar-vr-mr-development' },
 }
 
 const deliverables = [

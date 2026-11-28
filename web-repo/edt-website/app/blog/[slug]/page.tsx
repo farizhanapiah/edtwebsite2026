@@ -6,12 +6,21 @@ import PostBody from '@/components/blog/PostBody'
 import PostCard, { PostMeta } from '@/components/blog/PostCard'
 import { blogFileUrl, getLivePostBySlug, getLivePosts, getPostHtml, prepareBlogHtml } from '@/lib/blog'
 import { SITE_URL } from '@/lib/seo'
+import type { BlogPost } from '@/lib/types'
 
 // Cached and refreshed every 5 minutes (also revalidated instantly when a post
 // is saved in /admin/blog). Scheduled posts go live within ~5 minutes.
 export const revalidate = 300
 
 type Params = { params: Promise<{ slug: string }> }
+
+// Self-referencing www canonical, unless the admin "Canonical URL" field points
+// this post at another page (e.g. a case study that copies /work/<slug>).
+function postCanonicalUrl(post: Pick<BlogPost, 'slug' | 'canonical_path'>): string {
+  const custom = post.canonical_path?.trim()
+  if (custom) return custom.startsWith('/') ? `${SITE_URL}${custom}` : custom
+  return `${SITE_URL}/blog/${post.slug}`
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params
@@ -21,16 +30,17 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const title = post.seo_title || post.title
   const description = post.seo_description || post.excerpt || undefined
   const image = blogFileUrl(post.og_image_path) || blogFileUrl(post.cover_path)
+  const canonical = postCanonicalUrl(post)
 
   return {
     title, // root layout template appends " | EDT"
     description,
-    alternates: { canonical: post.canonical_path || `/blog/${post.slug}` },
+    alternates: { canonical },
     openGraph: {
       type: 'article',
       title,
       description,
-      url: `${SITE_URL}/blog/${post.slug}`,
+      url: canonical, // og:url always matches the canonical
       publishedTime: post.published_at,
       modifiedTime: post.updated_at,
       section: post.category,
