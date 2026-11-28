@@ -5,6 +5,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server'
 import { createSupabaseAdminClient, BLOG_BUCKET, BLOG_TABLE } from '@/lib/supabase/admin'
 import { BLOG_CATEGORIES, slugify, type BlogCategory } from '@/lib/types'
 import { estimateReadMinutes } from '@/lib/blog'
+import { prepareBlogHtml } from '@/lib/blog-html'
 
 export const dynamic = 'force-dynamic'
 
@@ -164,7 +165,17 @@ export async function POST(request: NextRequest) {
     let readMinutes: number | null = existing?.read_minutes ?? null
     if (newPaths.file_path) {
       const { data: file } = await admin.storage.from(BLOG_BUCKET).download(newPaths.file_path)
-      if (file) readMinutes = estimateReadMinutes(await file.text())
+      if (file) {
+        const text = await file.text()
+        // Reject a file whose CSS can't be scoped to the post, before it goes live.
+        try {
+          prepareBlogHtml(text, { strict: true })
+        } catch (err) {
+          await admin.storage.from(BLOG_BUCKET).remove(Object.values(newPaths).filter(Boolean) as string[])
+          return NextResponse.json({ error: (err as Error).message }, { status: 400 })
+        }
+        readMinutes = estimateReadMinutes(text)
+      }
     }
 
     const removeOg = body.remove_og === true

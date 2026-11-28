@@ -47,85 +47,8 @@ export async function getPostHtml(post: Pick<BlogPost, 'file_path'>): Promise<st
   return data.text()
 }
 
-export type PreparedPost = {
-  // Goes inside the post's shadow root (isolated from site CSS).
-  html: string
-  // Font stylesheets, @font-face and @property rules must live at document
-  // level — browsers ignore them inside a shadow root (Tailwind v4 relies on
-  // @property, so without this its transforms/shadows/gradients break).
-  fontHrefs: string[]
-  documentCss: string
-}
-
-// Turn a full standalone HTML page into something that can sit inside the
-// site's nav/footer: keep its <style>/<link> CSS, take the <body> content,
-// drop scripts, and retarget html/body/:root selectors at the wrapper.
-export function prepareBlogHtml(raw: string): PreparedPost {
-  const head = raw.match(/<head[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? ''
-  const bodyTag = raw.match(/<body([^>]*)>([\s\S]*?)<\/body>/i)
-  let body = bodyTag
-    ? bodyTag[2]
-    : raw
-        .replace(/<head[^>]*>[\s\S]*?<\/head>/i, '')
-        .replace(/<!doctype[^>]*>|<\/?html[^>]*>|<\/?body[^>]*>/gi, '')
-
-  body = body
-    .replace(/<script\b[\s\S]*?<\/script>/gi, '')
-    .replace(/<style\b([^>]*)>([\s\S]*?)<\/style>/gi, (_m, attrs, css) => `<style${attrs}>${scopeCss(css)}</style>`)
-
-  const styles = [...head.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1])
-  const links = [...head.matchAll(/<link\b[^>]*>/gi)]
-    .map((m) => m[0])
-    .filter((tag) => /rel=["']?stylesheet/i.test(tag))
-
-  const fontHrefs = new Set<string>()
-  const documentRules: string[] = []
-  const linkTags: string[] = []
-  for (const tag of links) {
-    const href = tag.match(/href=["']([^"']+)["']/i)?.[1]
-    if (!href) continue
-    if (/fonts\.googleapis\.com|use\.typekit\.net|fonts\.bunny\.net/i.test(href)) fontHrefs.add(href)
-    linkTags.push(`<link rel="stylesheet" href="${href}">`)
-  }
-  const css = styles
-    .map((block) =>
-      block
-        .replace(/@import\s+url\(\s*["']?([^"')]+)["']?\s*\)[^;]*;|@import\s+["']([^"']+)["'][^;]*;/gi, (m, a, b) => {
-          const href = a || b
-          if (/fonts\.googleapis\.com|use\.typekit\.net|fonts\.bunny\.net/i.test(href)) fontHrefs.add(href)
-          return m
-        })
-        .replace(/@(font-face|property)\b[^{]*\{[^}]*\}/gi, (m) => {
-          documentRules.push(m)
-          return m
-        })
-    )
-    .map(scopeCss)
-    .join('\n')
-
-  // Carry the original <body> attributes (class, style, data-theme…) onto the wrapper.
-  const bodyAttrs = bodyTag?.[1] ?? ''
-  const wrapperAttrs = /class=["']/i.test(bodyAttrs)
-    ? bodyAttrs.replace(/class=(["'])/i, 'class=$1edt-post ')
-    : `${bodyAttrs} class="edt-post"`
-
-  // contain: layout paint → position:fixed / full-viewport layouts are pinned
-  // and clipped to the article box, so they can never cover the site chrome.
-  const base =
-    ':host{display:block;}.edt-post{display:block;min-height:100%;position:relative;contain:layout paint;}'
-  const html = `${linkTags.join('')}<style>${base}\n${css}</style><div${wrapperAttrs}>${body}</div>`
-
-  return { html, fontHrefs: [...fontHrefs], documentCss: documentRules.join('\n') }
-}
-
-// html/body/:root selectors don't match inside a shadow root — point them at
-// the host / wrapper instead.
-function scopeCss(css: string): string {
-  return css
-    .replace(/:root\b/g, ':host')
-    .replace(/(^|[\s,}>+~(])(html|body)(?=[\s,{.:#[>+~)])/g, '$1.edt-post')
-    .replace(/\.edt-post\s*>?\s*\.edt-post/g, '.edt-post') // "html body" → one wrapper
-}
+// Turning the uploaded HTML into page markup lives in lib/blog-html.ts.
+export { prepareBlogHtml, type PreparedPost } from '@/lib/blog-html'
 
 // ~220 words per minute, based on visible text.
 export function estimateReadMinutes(raw: string): number {
