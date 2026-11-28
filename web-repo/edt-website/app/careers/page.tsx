@@ -44,7 +44,7 @@ export default function CareersPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(careersBreadcrumbSchema) }}
       />
 
-      <main className="bg-edt-black text-white">
+      <div className="bg-edt-black text-white">
         {/* HERO */}
         <section className="bg-edt-black pt-20 pb-24 lg:pt-28 lg:pb-32 border-b border-white/10 pixel-grid">
           <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
@@ -120,7 +120,7 @@ export default function CareersPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   )
 }

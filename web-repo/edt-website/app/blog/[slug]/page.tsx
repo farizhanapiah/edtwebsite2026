@@ -39,14 +39,20 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description,
     alternates: { canonical },
     openGraph: {
+      // A page's openGraph replaces the root layout's, so repeat the site-wide fields.
       type: 'article',
+      siteName: 'Experiential Design Team',
+      locale: 'en_MY',
       title,
       description,
       url: canonical, // og:url always matches the canonical
       publishedTime: post.published_at,
       modifiedTime: post.updated_at,
       section: post.category,
-      images: image ? [{ url: image, width: 1200, height: 630 }] : undefined,
+      // Only the dedicated share image is known to be 1200×630; the cover isn't.
+      images: image
+        ? [post.og_image_path ? { url: image, width: 1200, height: 630, alt: title } : { url: image, alt: title }]
+        : undefined,
     },
     twitter: {
       card: 'summary_large_image',
@@ -69,7 +75,7 @@ export default async function BlogPostPage({ params }: Params) {
   const jsonLd = buildPostJsonLd(post, raw, blogFileUrl(post.og_image_path) || blogFileUrl(post.cover_path))
 
   return (
-    <main className="bg-edt-black text-white">
+    <div className="bg-edt-black text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
 
       {/* META BAR — the article itself (title, hero, body) comes from the uploaded HTML */}
@@ -106,6 +112,6 @@ export default async function BlogPostPage({ params }: Params) {
       )}
 
       <BlogFooterSections />
-    </main>
+    </div>
   )
 }

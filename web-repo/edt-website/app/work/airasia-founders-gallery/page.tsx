@@ -66,7 +66,7 @@ const galleryImages = [
 
 export default function AirAsiaFoundersGalleryPage() {
   return (
-    <main className="bg-edt-black text-white">
+    <div className="bg-edt-black text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -332,6 +332,6 @@ export default function AirAsiaFoundersGalleryPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   )
 }

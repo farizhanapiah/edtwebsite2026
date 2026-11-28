@@ -39,7 +39,7 @@ export default async function BlogPage({
   const rest = active ? posts : posts.slice(1)
 
   return (
-    <main className="bg-edt-black text-white">
+    <div className="bg-edt-black text-white">
 
       {/* HERO */}
       <section className="bg-edt-black pt-20 pb-16 lg:pt-28 lg:pb-20 border-b border-white/10 pixel-grid">
@@ -117,13 +117,13 @@ export default async function BlogPage({
       </section>
 
       <BlogFooterSections />
-    </main>
+    </div>
   )
 }
 
 function ComingSoon() {
   return (
-    <main className="bg-edt-black text-white">
+    <div className="bg-edt-black text-white">
 
       {/* HERO */}
       <section className="bg-edt-black pt-20 pb-24 lg:pt-28 lg:pb-32 border-b border-white/10 pixel-grid">
@@ -164,6 +164,6 @@ function ComingSoon() {
       </section>
 
       <BlogFooterSections newsletterCopy="Drop your email — we’ll send you the first three articles the day they go live. No spam. Unsubscribe any time." />
-    </main>
+    </div>
   )
 }

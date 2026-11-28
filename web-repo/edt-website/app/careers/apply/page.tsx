@@ -22,7 +22,7 @@ export default async function ApplyPage({
   const initialType: ApplicantType = type === 'full-time' ? 'full-time' : 'intern'
 
   return (
-    <main className="bg-edt-black text-white">
+    <div className="bg-edt-black text-white">
       <section className="bg-edt-black pt-20 pb-16 lg:pt-28 border-b border-white/10 pixel-grid">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
           <nav className="text-edt-grey text-sm mb-6">
@@ -47,6 +47,6 @@ export default async function ApplyPage({
           <ApplicationForm initialType={initialType} />
         </div>
       </section>
-    </main>
+    </div>
   )
 }

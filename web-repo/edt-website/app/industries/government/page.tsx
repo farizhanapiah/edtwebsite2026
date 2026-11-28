@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function GovernmentPage() {
   return (
-    <main className="bg-edt-black text-white">
+    <div className="bg-edt-black text-white">
 
       {/* HERO */}
       <section className="bg-edt-black pt-20 pb-24 lg:pt-28 lg:pb-32 border-b border-white/10 pixel-grid">
@@ -228,6 +228,6 @@ export default function GovernmentPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   )
 }
