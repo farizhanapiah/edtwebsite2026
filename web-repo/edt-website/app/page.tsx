@@ -4,6 +4,7 @@ import Image from 'next/image'
 import HeroShowreel from '@/components/HeroShowreel'
 import FormspreeForm from '@/components/FormspreeForm'
 import { SITE_URL } from '@/lib/seo'
+import { ORGANIZATION_ID } from '@/lib/schema'
 
 export const metadata: Metadata = {
   title: 'EDT | Immersive AR VR MR Experiences & AI Avatars Malaysia',
@@ -16,39 +17,7 @@ export const metadata: Metadata = {
 }
 
 // ─── Schema Markup ──────────────────────────────────────────────────────────
-const organizationSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': `${SITE_URL}/#organization`,
-  name: 'Experiential Design Team',
-  alternateName: 'EDT',
-  legalName: 'Adticles Sdn Bhd',
-  url: SITE_URL,
-  logo: `${SITE_URL}/favicon/web-app-manifest-512x512.png`,
-  telephone: '+60364115361',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'A-3-13 Centrio Pantai Hillpark, Jalan Pantai Murni',
-    addressLocality: 'Kuala Lumpur',
-    postalCode: '59200',
-    addressCountry: 'MY',
-  },
-  areaServed: ['Malaysia', 'Singapore', 'Qatar', 'Hong Kong'],
-  knowsAbout: [
-    'Augmented Reality',
-    'Virtual Reality',
-    'Mixed Reality',
-    'AI Avatars',
-    'Projection Mapping',
-    'Immersive Events',
-  ],
-  sameAs: [
-    'https://www.instagram.com/weareedt/',
-    'https://www.linkedin.com/company/31284467/',
-    'https://www.youtube.com/@weareEDT',
-  ],
-}
-
+// Organization schema is site-wide (root layout, lib/schema.ts).
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -58,7 +27,7 @@ const websiteSchema = {
   description:
     "Malaysia's leading experiential technology studio. AR, VR, MR, AI holograms and immersive activations.",
   inLanguage: 'en-MY',
-  publisher: { '@id': `${SITE_URL}/#organization` },
+  publisher: { '@id': ORGANIZATION_ID },
 }
 
 // ─── Data ────────────────────────────────────────────────────────────────────
@@ -260,10 +229,6 @@ const caseStudies = [
 export default function HomePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}

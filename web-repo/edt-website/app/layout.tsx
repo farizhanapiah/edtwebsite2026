@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import SiteChrome from '@/components/layout/SiteChrome'
 import { SITE_URL } from '@/lib/seo'
+import { ORGANIZATION_SCHEMA, jsonLd } from '@/lib/schema'
 
 export const metadata: Metadata = {
   title: {
@@ -65,6 +66,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#2D2DFF" />
       </head>
       <body className="bg-edt-black text-white font-sans antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ORGANIZATION_SCHEMA) }} />
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

@@ -5,6 +5,8 @@ import BlogFooterSections from '@/components/blog/BlogFooterSections'
 import PostBody from '@/components/blog/PostBody'
 import PostCard, { PostMeta } from '@/components/blog/PostCard'
 import { blogFileUrl, getLivePostBySlug, getLivePosts, getPostHtml, prepareBlogHtml } from '@/lib/blog'
+import { buildPostJsonLd } from '@/lib/blog-schema'
+import { jsonLd as toJsonLd } from '@/lib/schema'
 import { SITE_URL } from '@/lib/seo'
 import type { BlogPost } from '@/lib/types'
 
@@ -64,23 +66,11 @@ export default async function BlogPostPage({ params }: Params) {
   if (!raw) notFound()
   const related = latest.filter((p) => p.id !== post.id).slice(0, 3)
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: post.title,
-    description: post.seo_description || post.excerpt || undefined,
-    image: blogFileUrl(post.og_image_path) || blogFileUrl(post.cover_path) || undefined,
-    datePublished: post.published_at,
-    dateModified: post.updated_at,
-    articleSection: post.category,
-    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-    author: { '@type': 'Organization', name: 'Experiential Design Team (EDT)', url: SITE_URL },
-    publisher: { '@type': 'Organization', name: 'Experiential Design Team (EDT)', url: SITE_URL },
-  }
+  const jsonLd = buildPostJsonLd(post, raw, blogFileUrl(post.og_image_path) || blogFileUrl(post.cover_path))
 
   return (
     <main className="bg-edt-black text-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
 
       {/* META BAR — the article itself (title, hero, body) comes from the uploaded HTML */}
       <section className="bg-edt-black border-b border-white/10">

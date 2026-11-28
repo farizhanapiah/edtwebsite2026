@@ -15,6 +15,7 @@
     "next": "16.1.6",
     "next-seo": "^7.2.0",
     "next-sitemap": "^4.2.3",
+    "node-html-parser": "^9.0.7",
     "postcss": "^8.5.34",
     "postcss-selector-parser": "^7.2.1",
     "react": "19.2.3",
