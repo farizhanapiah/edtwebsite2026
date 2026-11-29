@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import SiteChrome from '@/components/layout/SiteChrome'
+import { SITE_URL } from '@/lib/seo'
+import { ORGANIZATION_SCHEMA, jsonLd } from '@/lib/schema'
 
 export const metadata: Metadata = {
   title: {
@@ -9,14 +11,10 @@ export const metadata: Metadata = {
   },
   description:
     "Malaysia's leading experiential technology studio. AR, VR, MR, AI holograms and immersive activations for brands, events, tourism and government across Southeast Asia.",
-  metadataBase: new URL('https://weareedt.com'),
-  alternates: {
-    canonical: '/',
-    languages: {
-      'en-MY': '/',
-      'x-default': '/',
-    },
-  },
+  metadataBase: new URL(SITE_URL),
+  // No site-wide canonical, hreflang or og:url here: child pages inherit
+  // these, so a value set here would point every page at the homepage. Each
+  // page sets its own canonical (alternates.canonical).
   robots: {
     index: true,
     follow: true,
@@ -31,16 +29,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_MY',
-    url: 'https://weareedt.com',
     siteName: 'Experiential Design Team',
-    title: 'EDT | Immersive AR VR MR Experiences & AI Avatars Malaysia',
-    description:
-      "Malaysia's leading experiential technology studio. AR, VR, MR, AI holograms and immersive activations for brands, events, tourism and government.",
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'EDT | Immersive AR VR MR Experiences',
-    description: "Malaysia's leading experiential technology studio.",
   },
   icons: {
     icon: [
@@ -52,7 +44,7 @@ export const metadata: Metadata = {
   },
   manifest: '/favicon/site.webmanifest',
   applicationName: 'Experiential Design Team',
-  authors: [{ name: 'Experiential Design Team', url: 'https://weareedt.com' }],
+  authors: [{ name: 'Experiential Design Team', url: SITE_URL }],
   creator: 'Experiential Design Team',
   publisher: 'Experiential Design Team',
   category: 'Creative Technology',
@@ -74,6 +66,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#2D2DFF" />
       </head>
       <body className="bg-edt-black text-white font-sans antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ORGANIZATION_SCHEMA) }} />
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

@@ -5,11 +5,12 @@ export const metadata: Metadata = {
   title: 'Tourism & Heritage Immersive Experiences Malaysia | AR Heritage',
   description:
     'EDT brings historical sites, cultural landmarks, and tourism attractions to life with AR, VR, and AI avatars for domestic and international visitors.',
+  alternates: { canonical: '/industries/tourism-heritage' },
 }
 
 export default function TourismHeritagePage() {
   return (
-    <main className="bg-edt-black text-white">
+    <div className="bg-edt-black text-white">
 
       {/* HERO */}
       <section className="bg-edt-black pt-20 pb-24 lg:pt-28 lg:pb-32 border-b border-white/10 pixel-grid">
@@ -255,6 +256,6 @@ export default function TourismHeritagePage() {
         </div>
       </section>
 
-    </main>
+    </div>
   )
 }

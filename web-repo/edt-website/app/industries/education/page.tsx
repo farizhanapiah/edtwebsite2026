@@ -5,11 +5,12 @@ export const metadata: Metadata = {
   title: 'Education & VR Training Malaysia | Immersive Learning',
   description:
     'EDT builds VR training simulations and MR educational modules that improve safety, comprehension, and knowledge retention for Malaysian institutions.',
+  alternates: { canonical: '/industries/education' },
 }
 
 export default function EducationPage() {
   return (
-    <main className="bg-edt-black text-white">
+    <div className="bg-edt-black text-white">
 
       {/* HERO */}
       <section className="bg-edt-black pt-20 pb-24 lg:pt-28 lg:pb-32 border-b border-white/10 pixel-grid">
@@ -256,6 +257,6 @@ export default function EducationPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   )
 }

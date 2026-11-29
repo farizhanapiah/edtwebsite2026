@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Portfolio | EDT Immersive Experience Case Studies Malaysia',
@@ -15,19 +16,19 @@ const collectionSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: "EDT Portfolio — Immersive Experience Case Studies",
-  url: 'https://weareedt.com/work',
+  url: `${SITE_URL}/work`,
   description:
     "EDT's portfolio of immersive AR, VR, MR, AI avatar, projection mapping and interactive installation projects across Malaysia and Southeast Asia.",
-  isPartOf: { '@id': 'https://weareedt.com/#website' },
-  about: { '@id': 'https://weareedt.com/#organization' },
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  about: { '@id': `${SITE_URL}/#organization` },
 }
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://weareedt.com' },
-    { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://weareedt.com/work' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE_URL}/work` },
   ],
 }
 

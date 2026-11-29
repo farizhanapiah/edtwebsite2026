@@ -4,6 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'MimpiLab | AI Photobooth Malaysia | Branded AI Photos for Events',
   description: "MimpiLab is EDT's AI-powered photobooth — real-time branded photo generation with 100% theme control. Perfect for corporate events, malls, and brand activations.",
+  alternates: { canonical: '/products/mimpilab' },
 }
 
 const whoItsFor = [

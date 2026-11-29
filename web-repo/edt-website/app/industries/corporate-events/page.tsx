@@ -5,11 +5,12 @@ export const metadata: Metadata = {
   title: 'Corporate Events & Brand Activations | Immersive Experiences Malaysia',
   description:
     "EDT delivers brand activations, product launches, exhibitions, and immersive event experiences for Malaysia's leading corporates.",
+  alternates: { canonical: '/industries/corporate-events' },
 }
 
 export default function CorporateEventsPage() {
   return (
-    <main className="bg-edt-black text-white">
+    <div className="bg-edt-black text-white">
 
       {/* HERO */}
       <section className="bg-edt-black pt-20 pb-24 lg:pt-28 lg:pb-32 border-b border-white/10 pixel-grid">
@@ -232,6 +233,6 @@ export default function CorporateEventsPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   )
 }

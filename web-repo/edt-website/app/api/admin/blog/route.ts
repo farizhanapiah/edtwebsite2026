@@ -1,10 +1,13 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { revalidatePath } from 'next/cache'
+import { after } from 'next/server'
 import { randomBytes, randomUUID } from 'crypto'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
 import { createSupabaseAdminClient, BLOG_BUCKET, BLOG_TABLE } from '@/lib/supabase/admin'
 import { BLOG_CATEGORIES, slugify, type BlogCategory } from '@/lib/types'
 import { estimateReadMinutes } from '@/lib/blog'
+import { pingIndexNow } from '@/lib/indexnow'
+import { prepareBlogHtml } from '@/lib/blog-html'
 
 export const dynamic = 'force-dynamic'
 
@@ -17,6 +20,10 @@ async function requireUser() {
     data: { user },
   } = await supabase.auth.getUser()
   return user
+}
+
+function isLive(status: string | null | undefined, publishedAt: string | null | undefined): boolean {
+  return status === 'published' && !!publishedAt && new Date(publishedAt) <= new Date()
 }
 
 function str(value: unknown): string {
@@ -153,7 +160,7 @@ export async function POST(request: NextRequest) {
 
     const { data: existing } = await admin
       .from(BLOG_TABLE)
-      .select('slug, file_path, cover_path, og_image_path, read_minutes')
+      .select('slug, status, published_at, file_path, cover_path, og_image_path, read_minutes')
       .eq('id', id)
       .maybeSingle()
 
@@ -164,7 +171,17 @@ export async function POST(request: NextRequest) {
     let readMinutes: number | null = existing?.read_minutes ?? null
     if (newPaths.file_path) {
       const { data: file } = await admin.storage.from(BLOG_BUCKET).download(newPaths.file_path)
-      if (file) readMinutes = estimateReadMinutes(await file.text())
+      if (file) {
+        const text = await file.text()
+        // Reject a file whose CSS can't be scoped to the post, before it goes live.
+        try {
+          prepareBlogHtml(text, { strict: true })
+        } catch (err) {
+          await admin.storage.from(BLOG_BUCKET).remove(Object.values(newPaths).filter(Boolean) as string[])
+          return NextResponse.json({ error: (err as Error).message }, { status: 400 })
+        }
+        readMinutes = estimateReadMinutes(text)
+      }
     }
 
     const removeOg = body.remove_og === true
@@ -212,6 +229,16 @@ export async function POST(request: NextRequest) {
     if (existing && existing.slug !== slug) revalidatePath(`/blog/${existing.slug}`)
     revalidatePath('/sitemap.xml')
 
+    // Tell IndexNow engines when a live post is published, updated or
+    // unpublished (after the response, so it never slows down or blocks saving).
+    const wasLive = !!existing && isLive(existing.status, existing.published_at)
+    const isLiveNow = isLive(status, row.published_at)
+    if (wasLive || isLiveNow) {
+      const paths = ['/blog', `/blog/${slug}`]
+      if (existing && existing.slug !== slug) paths.push(`/blog/${existing.slug}`)
+      after(() => pingIndexNow(paths))
+    }
+
     return NextResponse.json({ ok: true, id, slug })
   }
 
@@ -233,7 +260,7 @@ export async function DELETE(request: NextRequest) {
   const admin = createSupabaseAdminClient()
   const { data: post } = await admin
     .from(BLOG_TABLE)
-    .select('slug, file_path, cover_path, og_image_path')
+    .select('slug, status, published_at, file_path, cover_path, og_image_path')
     .eq('id', id)
     .maybeSingle()
 
@@ -248,6 +275,11 @@ export async function DELETE(request: NextRequest) {
   revalidatePath('/blog')
   if (post?.slug) revalidatePath(`/blog/${post.slug}`)
   revalidatePath('/sitemap.xml')
+
+  if (post?.slug && isLive(post.status, post.published_at)) {
+    const slug = post.slug
+    after(() => pingIndexNow(['/blog', `/blog/${slug}`]))
+  }
 
   return NextResponse.json({ ok: true })
 }

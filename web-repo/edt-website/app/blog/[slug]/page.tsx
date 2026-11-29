@@ -5,13 +5,24 @@ import BlogFooterSections from '@/components/blog/BlogFooterSections'
 import PostBody from '@/components/blog/PostBody'
 import PostCard, { PostMeta } from '@/components/blog/PostCard'
 import { blogFileUrl, getLivePostBySlug, getLivePosts, getPostHtml, prepareBlogHtml } from '@/lib/blog'
+import { buildPostJsonLd } from '@/lib/blog-schema'
+import { jsonLd as toJsonLd } from '@/lib/schema'
 import { SITE_URL } from '@/lib/seo'
+import type { BlogPost } from '@/lib/types'
 
 // Cached and refreshed every 5 minutes (also revalidated instantly when a post
 // is saved in /admin/blog). Scheduled posts go live within ~5 minutes.
 export const revalidate = 300
 
 type Params = { params: Promise<{ slug: string }> }
+
+// Self-referencing www canonical, unless the admin "Canonical URL" field points
+// this post at another page (e.g. a case study that copies /work/<slug>).
+function postCanonicalUrl(post: Pick<BlogPost, 'slug' | 'canonical_path'>): string {
+  const custom = post.canonical_path?.trim()
+  if (custom) return custom.startsWith('/') ? `${SITE_URL}${custom}` : custom
+  return `${SITE_URL}/blog/${post.slug}`
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params
@@ -21,20 +32,27 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const title = post.seo_title || post.title
   const description = post.seo_description || post.excerpt || undefined
   const image = blogFileUrl(post.og_image_path) || blogFileUrl(post.cover_path)
+  const canonical = postCanonicalUrl(post)
 
   return {
     title, // root layout template appends " | EDT"
     description,
-    alternates: { canonical: post.canonical_path || `/blog/${post.slug}` },
+    alternates: { canonical },
     openGraph: {
+      // A page's openGraph replaces the root layout's, so repeat the site-wide fields.
       type: 'article',
+      siteName: 'Experiential Design Team',
+      locale: 'en_MY',
       title,
       description,
-      url: `${SITE_URL}/blog/${post.slug}`,
+      url: canonical, // og:url always matches the canonical
       publishedTime: post.published_at,
       modifiedTime: post.updated_at,
       section: post.category,
-      images: image ? [{ url: image, width: 1200, height: 630 }] : undefined,
+      // Only the dedicated share image is known to be 1200×630; the cover isn't.
+      images: image
+        ? [post.og_image_path ? { url: image, width: 1200, height: 630, alt: title } : { url: image, alt: title }]
+        : undefined,
     },
     twitter: {
       card: 'summary_large_image',
@@ -54,23 +72,11 @@ export default async function BlogPostPage({ params }: Params) {
   if (!raw) notFound()
   const related = latest.filter((p) => p.id !== post.id).slice(0, 3)
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: post.title,
-    description: post.seo_description || post.excerpt || undefined,
-    image: blogFileUrl(post.og_image_path) || blogFileUrl(post.cover_path) || undefined,
-    datePublished: post.published_at,
-    dateModified: post.updated_at,
-    articleSection: post.category,
-    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-    author: { '@type': 'Organization', name: 'Experiential Design Team (EDT)', url: SITE_URL },
-    publisher: { '@type': 'Organization', name: 'Experiential Design Team (EDT)', url: SITE_URL },
-  }
+  const jsonLd = buildPostJsonLd(post, raw, blogFileUrl(post.og_image_path) || blogFileUrl(post.cover_path))
 
   return (
-    <main className="bg-edt-black text-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <div className="bg-edt-black text-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
 
       {/* META BAR — the article itself (title, hero, body) comes from the uploaded HTML */}
       <section className="bg-edt-black border-b border-white/10">
@@ -106,6 +112,6 @@ export default async function BlogPostPage({ params }: Params) {
       )}
 
       <BlogFooterSections />
-    </main>
+    </div>
   )
 }

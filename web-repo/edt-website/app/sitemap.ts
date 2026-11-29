@@ -1,13 +1,13 @@
 import type { MetadataRoute } from 'next'
 import { getLivePosts } from '@/lib/blog'
+import { SITE_URL } from '@/lib/seo'
 
-const SITE_URL = 'https://weareedt.com'
 
 export const revalidate = 3600
 
+// Dynamic: blog posts appear (or drop out) without a redeploy. Refreshed hourly
+// and immediately whenever a post is saved or deleted in /admin/blog.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date()
-
   const routes: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }> = [
     { path: '', priority: 1.0, changeFrequency: 'weekly' },
 
@@ -58,15 +58,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Live blog posts from /admin/blog. Never let a DB hiccup break the sitemap.
   const posts = await getLivePosts().catch(() => [])
 
+  // Posts copying an existing page (canonical_path set) stay out: a sitemap
+  // should only list canonical URLs, and those pages are listed under /work.
+  const canonicalPosts = posts.filter((post) => !post.canonical_path)
+  const newestPost = canonicalPosts.reduce<Date | undefined>((latest, post) => {
+    const updated = new Date(post.updated_at)
+    return !latest || updated > latest ? updated : latest
+  }, undefined)
+
   return [
+    // Static pages carry no lastmod: we don't track when their copy changes,
+    // and a lastmod that's always "now" teaches crawlers to ignore it.
     ...routes.map(({ path, priority, changeFrequency }) => ({
       url: `${SITE_URL}${path}`,
-      lastModified,
+      ...(path === '/blog' && newestPost ? { lastModified: newestPost } : {}),
       changeFrequency,
       priority,
     })),
-    // Posts copying an existing page (canonical_path set) stay out of the sitemap.
-    ...posts.filter((post) => !post.canonical_path).map((post) => ({
+    ...canonicalPosts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
       lastModified: new Date(post.updated_at),
       changeFrequency: 'monthly' as const,

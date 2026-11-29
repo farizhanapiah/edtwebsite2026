@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Careers & Internships at EDT | Join Malaysia\'s Immersive Tech Studio',
@@ -15,8 +16,8 @@ const careersBreadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://weareedt.com' },
-    { '@type': 'ListItem', position: 2, name: 'Careers', item: 'https://weareedt.com/careers' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Careers', item: `${SITE_URL}/careers` },
   ],
 }
 
@@ -43,7 +44,7 @@ export default function CareersPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(careersBreadcrumbSchema) }}
       />
 
-      <main className="bg-edt-black text-white">
+      <div className="bg-edt-black text-white">
         {/* HERO */}
         <section className="bg-edt-black pt-20 pb-24 lg:pt-28 lg:pb-32 border-b border-white/10 pixel-grid">
           <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
@@ -119,7 +120,7 @@ export default function CareersPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   )
 }

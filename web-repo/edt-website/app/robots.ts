@@ -1,43 +1,56 @@
 import type { MetadataRoute } from 'next'
+import { SITE_URL } from '@/lib/seo'
 
-const SITE_URL = 'https://weareedt.com'
+// Never crawlable, for any bot. A crawler that matches a named group below
+// ignores the '*' group, so every group repeats these.
+// NOTE: /d/ is intentionally NOT blocked. Deck pages must stay crawlable so
+// Google sees their `X-Robots-Tag: noindex` header and keeps them out of
+// search. Blocking them would let bare URLs slip in.
+// /_next/ is not blocked either: crawlers need its CSS and JS to render pages.
+const PRIVATE_PATHS = ['/admin/', '/api/', '/private/']
+
+// Search and AI crawlers we explicitly welcome, so the site can be indexed and cited.
+const NAMED_BOTS = [
+  // Search engines
+  'Googlebot',
+  'Bingbot',
+  'DuckDuckBot',
+  'Slurp',
+  'Applebot',
+  // OpenAI (ChatGPT search, browsing, training)
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  // Anthropic (Claude)
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'Claude-Web',
+  'anthropic-ai',
+  // Perplexity
+  'PerplexityBot',
+  'Perplexity-User',
+  // Google AI (Gemini), Apple AI
+  'Google-Extended',
+  'Applebot-Extended',
+  // Meta AI
+  'meta-externalagent',
+  'meta-externalfetcher',
+  'FacebookBot',
+  // Others
+  'CCBot',
+  'cohere-ai',
+  'Bytespider',
+  'Amazonbot',
+  'YouBot',
+]
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        // NOTE: /d/ is intentionally NOT blocked here. Deck pages must stay
-        // crawlable so Google sees their `X-Robots-Tag: noindex` header and
-        // keeps them out of search. Blocking them would let bare URLs slip in.
-        disallow: ['/api/', '/_next/', '/private/', '/admin/'],
-      },
-      // Major search crawlers — explicit allow
-      { userAgent: 'Googlebot', allow: '/' },
-      { userAgent: 'Bingbot', allow: '/' },
-      { userAgent: 'DuckDuckBot', allow: '/' },
-      { userAgent: 'Slurp', allow: '/' },
-
-      // AI / LLM crawlers — explicit allow so the site is citable
-      { userAgent: 'GPTBot', allow: '/' },
-      { userAgent: 'OAI-SearchBot', allow: '/' },
-      { userAgent: 'ChatGPT-User', allow: '/' },
-      { userAgent: 'ClaudeBot', allow: '/' },
-      { userAgent: 'Claude-Web', allow: '/' },
-      { userAgent: 'anthropic-ai', allow: '/' },
-      { userAgent: 'PerplexityBot', allow: '/' },
-      { userAgent: 'Perplexity-User', allow: '/' },
-      { userAgent: 'Google-Extended', allow: '/' },
-      { userAgent: 'CCBot', allow: '/' },
-      { userAgent: 'Applebot', allow: '/' },
-      { userAgent: 'Applebot-Extended', allow: '/' },
-      { userAgent: 'cohere-ai', allow: '/' },
-      { userAgent: 'Bytespider', allow: '/' },
-      { userAgent: 'Amazonbot', allow: '/' },
-      { userAgent: 'YouBot', allow: '/' },
+      { userAgent: '*', allow: '/', disallow: PRIVATE_PATHS },
+      { userAgent: NAMED_BOTS, allow: '/', disallow: PRIVATE_PATHS },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
   }
 }

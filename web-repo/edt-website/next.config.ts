@@ -3,6 +3,13 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
+  async rewrites() {
+    return [
+      // IndexNow key file: /<INDEXNOW_KEY>.txt (checked against the env var in
+      // the route). Static files like /llms.txt are served before rewrites.
+      { source: '/:key([a-zA-Z0-9-]{8,128}).txt', destination: '/api/indexnow-key/:key' },
+    ]
+  },
   async headers() {
     return [
       {

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import YouTubeEmbed from '@/components/YouTubeEmbed'
+import { SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'CheritAR × Think City | AR Heritage Case Study',
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   },
 }
 
-const URL_BASE = 'https://weareedt.com'
+const URL_BASE = SITE_URL
 const PAGE_URL = `${URL_BASE}/work/cheritar-think-city`
 
 const breadcrumbSchema = {
@@ -54,7 +55,7 @@ const galleryImages = [
 
 export default function CheritarThinkCityPage() {
   return (
-    <main className="bg-edt-black text-white">
+    <div className="bg-edt-black text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -340,6 +341,6 @@ export default function CheritarThinkCityPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   )
 }

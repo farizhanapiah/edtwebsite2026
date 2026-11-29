@@ -5,11 +5,12 @@ export const metadata: Metadata = {
   title: 'Healthcare & Wellness VR Experiences Malaysia | WayangMind',
   description:
     'EDT builds VR therapy environments, wellness platforms, and immersive experiences that advance mental health for Malaysian healthcare providers.',
+  alternates: { canonical: '/industries/healthcare-wellness' },
 }
 
 export default function HealthcareWellnessPage() {
   return (
-    <main className="bg-edt-black text-white">
+    <div className="bg-edt-black text-white">
 
       {/* HERO */}
       <section className="bg-edt-black pt-20 pb-24 lg:pt-28 lg:pb-32 border-b border-white/10 pixel-grid">
@@ -224,6 +225,6 @@ export default function HealthcareWellnessPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   )
 }

@@ -1,4 +1,6 @@
-export const SITE_URL = 'https://weareedt.com';
+// The one canonical origin for the whole site (www, https). Canonicals, og:url,
+// JSON-LD, the sitemap and robots.txt all build their URLs from this.
+export const SITE_URL = 'https://www.weareedt.com';
 export const SITE_NAME = 'EDT | Experiential Design Team';
 
 export const DEFAULT_SEO = {

@@ -46,7 +46,7 @@ export default async function ThankYouPage({
   const variant = variants[key]
 
   return (
-    <main className="bg-edt-black text-white">
+    <div className="bg-edt-black text-white">
       <section className="bg-edt-black py-32 lg:py-40 border-b border-white/10 pixel-grid">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-20 text-center">
           <span className="edt-badge mb-6 inline-block">{variant.badge}</span>
@@ -61,6 +61,6 @@ export default async function ThankYouPage({
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

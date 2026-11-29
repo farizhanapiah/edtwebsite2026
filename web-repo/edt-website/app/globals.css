@@ -1,4 +1,11 @@
-@import "tailwindcss";
+/* Tailwind, split into its parts so the base reset can skip blog posts.
+   app/preflight-scoped.css is Tailwind's preflight with every selector limited
+   to elements outside .edt-post (see scripts/build-scoped-preflight.mjs).
+   Blog posts bring their own CSS; the site's reset must not restyle them. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "./preflight-scoped.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
 
 /* ─── EDT FONT FACES ────────────────────────────────────────────────────── */
 
@@ -44,9 +51,13 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Site-only classes below carry :where(:not(.edt-post *)) so they never
+   restyle uploaded blog posts, which use the same class names with their own
+   CSS. :where() adds no specificity, so the site itself is unaffected. */
+
 /* ─── EDT TYPOGRAPHY TOKENS ─────────────────────────────────────────────── */
 
-.display-xl {
+.display-xl:where(:not(.edt-post *)) {
   font-family: 'Dela Gothic One', sans-serif;
   font-size: clamp(52px, 9vw, 120px);
   font-weight: 400;
@@ -55,7 +66,7 @@ body {
   line-height: 0.95;
 }
 
-.display-lg {
+.display-lg:where(:not(.edt-post *)) {
   font-family: 'Dela Gothic One', sans-serif;
   font-size: clamp(38px, 6vw, 80px);
   font-weight: 400;
@@ -64,7 +75,7 @@ body {
   line-height: 1;
 }
 
-.display-md {
+.display-md:where(:not(.edt-post *)) {
   font-family: 'Dela Gothic One', sans-serif;
   font-size: clamp(26px, 4vw, 56px);
   font-weight: 400;
@@ -73,7 +84,7 @@ body {
   line-height: 1.05;
 }
 
-.display-sm {
+.display-sm:where(:not(.edt-post *)) {
   font-family: 'Dela Gothic One', sans-serif;
   font-size: clamp(20px, 3vw, 40px);
   font-weight: 400;
@@ -83,7 +94,7 @@ body {
 
 /* ─── EDT PIXEL GRID TEXTURE ────────────────────────────────────────────── */
 
-.pixel-grid {
+.pixel-grid:where(:not(.edt-post *)) {
   background-image:
     linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
@@ -92,7 +103,7 @@ body {
 
 /* ─── EDT BUTTONS ───────────────────────────────────────────────────────── */
 
-.btn-primary {
+.btn-primary:where(:not(.edt-post *)) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -112,12 +123,12 @@ body {
   white-space: nowrap;
 }
 
-.btn-primary:hover {
+.btn-primary:where(:not(.edt-post *)):hover {
   background-color: #0000CC;
   transform: scale(1.01);
 }
 
-.btn-secondary {
+.btn-secondary:where(:not(.edt-post *)) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -137,12 +148,12 @@ body {
   white-space: nowrap;
 }
 
-.btn-secondary:hover {
+.btn-secondary:where(:not(.edt-post *)):hover {
   background-color: #FFFFFF;
   color: #0A0A0A;
 }
 
-.btn-ghost {
+.btn-ghost:where(:not(.edt-post *)) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -161,13 +172,13 @@ body {
   border-radius: 0 !important;
 }
 
-.btn-ghost:hover {
+.btn-ghost:where(:not(.edt-post *)):hover {
   opacity: 0.75;
 }
 
 /* ─── EDT BADGE ─────────────────────────────────────────────────────────── */
 
-.edt-badge {
+.edt-badge:where(:not(.edt-post *)) {
   display: inline-block;
   background-color: #2D2DFF;
   color: #FFFFFF;
@@ -182,12 +193,12 @@ body {
 
 /* ─── EDT WINDOW CHROME ─────────────────────────────────────────────────── */
 
-.window-chrome {
+.window-chrome:where(:not(.edt-post *)) {
   border: 1px solid rgba(255,255,255,0.15);
   background-color: #111111;
 }
 
-.window-bar {
+.window-bar:where(:not(.edt-post *)) {
   background-color: #0A0A0A;
   border-bottom: 1px solid rgba(255,255,255,0.15);
   padding: 8px 14px;
@@ -196,7 +207,7 @@ body {
   gap: 6px;
 }
 
-.window-dot {
+.window-dot:where(:not(.edt-post *)) {
   width: 8px;
   height: 8px;
   background-color: rgba(255,255,255,0.25);
@@ -228,14 +239,14 @@ body {
 
 /* ─── SELECTION ─────────────────────────────────────────────────────────── */
 
-::selection {
+:where(:not(.edt-post *))::selection {
   background-color: #2D2DFF;
   color: #FFFFFF;
 }
 
 /* ─── FOCUS ─────────────────────────────────────────────────────────────── */
 
-:focus-visible {
+:focus-visible:where(:not(.edt-post *)) {
   outline: 2px solid #2D2DFF;
   outline-offset: 2px;
 }

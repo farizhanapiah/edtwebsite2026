@@ -1,11 +1,26 @@
+import { SITE_URL } from '@/lib/seo'
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`
+
+// Logo used for Organization.logo and BlogPosting.publisher.logo.
+export const ORGANIZATION_LOGO = {
+  '@type': 'ImageObject',
+  url: `${SITE_URL}/favicon/web-app-manifest-512x512.png`,
+  width: 512,
+  height: 512,
+}
+
+// Site-wide Organization, rendered once in the root layout. Other schemas
+// point at it by '@id' instead of repeating it.
 export const ORGANIZATION_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Experiential Design Team',
+  '@id': ORGANIZATION_ID,
+  name: 'Experiential Design Team (EDT)',
   alternateName: 'EDT',
   legalName: 'Adticles Sdn Bhd',
-  url: 'https://weareedt.com',
-  logo: 'https://weareedt.com/images/edt-logo.png',
+  url: SITE_URL,
+  logo: ORGANIZATION_LOGO,
+  image: ORGANIZATION_LOGO.url,
   description:
     "Malaysia's leading creative technology studio specializing in AR, VR, MR, AI avatars, projection mapping, and immersive digital experiences.",
   foundingLocation: { '@type': 'Place', name: 'Kuala Lumpur, Malaysia' },
@@ -13,16 +28,20 @@ export const ORGANIZATION_SCHEMA = {
     '@type': 'PostalAddress',
     streetAddress: 'A-3-13 Centrio Pantai Hillpark, Jalan Pantai Murni',
     addressLocality: 'Kuala Lumpur',
+    addressRegion: 'WP Kuala Lumpur',
     postalCode: '59200',
     addressCountry: 'MY',
   },
+  telephone: '+60364115361',
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: '+60364115361',
     contactType: 'sales',
+    url: `${SITE_URL}/contact`,
     areaServed: ['MY', 'SG', 'QA', 'AE', 'HK'],
-    availableLanguage: 'English',
+    availableLanguage: ['English', 'Malay'],
   },
+  // Official profiles (same links as the site footer).
   sameAs: [
     'https://www.instagram.com/weareedt/',
     'https://www.linkedin.com/company/31284467/',
@@ -46,14 +65,20 @@ export const ORGANIZATION_SCHEMA = {
     'Malaysia Excellence Awards 2024',
     'Malaysia Book of Records 2024',
   ],
-};
+}
+
+// JSON for a <script type="application/ld+json">. Escapes "<" so text taken
+// from uploaded posts can never close the script tag early.
+export function jsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c')
+}
 
 export const LOCAL_BUSINESS_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'Experiential Design Team (EDT)',
-  image: 'https://weareedt.com/images/edt-office.jpg',
-  url: 'https://weareedt.com',
+  image: `${SITE_URL}/images/edt-office.jpg`,
+  url: SITE_URL,
   telephone: '+60364115361',
   address: {
     '@type': 'PostalAddress',
@@ -91,6 +116,6 @@ export const generateBreadcrumbSchema = (items: { name: string; url: string }[])
     '@type': 'ListItem',
     position: index + 1,
     name: item.name,
-    item: `https://weareedt.com${item.url}`,
+    item: `${SITE_URL}${item.url}`,
   })),
 });
