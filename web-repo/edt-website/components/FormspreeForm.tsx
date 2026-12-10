@@ -2,8 +2,16 @@
 
 import { useRouter } from 'next/navigation'
 import { useState, type FormEvent, type ReactNode } from 'react'
+import { readFirstTouch, trackEvent } from '@/lib/analytics'
 
 type ThankYouType = 'contact' | 'lead' | 'partner' | 'newsletter'
+
+const EVENT_NAME: Record<ThankYouType, string> = {
+  contact: 'Enquiry',
+  lead: 'Enquiry',
+  partner: 'Partner Enquiry',
+  newsletter: 'Newsletter Signup',
+}
 
 export default function FormspreeForm({
   endpoint,
@@ -28,6 +36,14 @@ export default function FormspreeForm({
 
     const formEl = e.currentTarget
     const data = new FormData(formEl)
+    // Where this visitor first arrived (e.g. a blog post), so every enquiry email
+    // shows which page brought the lead in.
+    const touch = readFirstTouch()
+    if (touch) {
+      data.set('Landing page', touch.landing_page)
+      data.set('Came from', touch.referrer)
+      if (touch.utm) data.set('Campaign', touch.utm)
+    }
 
     try {
       const res = await fetch(endpoint, {
@@ -37,6 +53,12 @@ export default function FormspreeForm({
       })
 
       if (res.ok) {
+        trackEvent(EVENT_NAME[thankYouType], {
+          landing_page: touch?.landing_page ?? 'unknown',
+          form_page: window.location.pathname,
+          referrer: touch?.referrer ?? 'unknown',
+          campaign: touch?.utm || null,
+        })
         router.push(`/thank-you?type=${thankYouType}`)
         return
       }

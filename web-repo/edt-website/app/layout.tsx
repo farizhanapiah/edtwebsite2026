@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import SiteChrome from '@/components/layout/SiteChrome'
+import SiteAnalytics from '@/components/analytics/SiteAnalytics'
 import { SITE_URL } from '@/lib/seo'
 import { ORGANIZATION_SCHEMA, jsonLd } from '@/lib/schema'
 
@@ -68,6 +69,7 @@ export default function RootLayout({
       <body className="bg-edt-black text-white font-sans antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ORGANIZATION_SCHEMA) }} />
         <SiteChrome>{children}</SiteChrome>
+        <SiteAnalytics />
       </body>
     </html>
   )
