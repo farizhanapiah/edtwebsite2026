@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import BlogFooterSections from '@/components/blog/BlogFooterSections'
 import PostBody from '@/components/blog/PostBody'
+import BlogPostTracker from '@/components/analytics/BlogPostTracker'
 import PostCard, { PostMeta } from '@/components/blog/PostCard'
 import { blogFileUrl, getLivePostBySlug, getLivePosts, getPostHtml, prepareBlogHtml } from '@/lib/blog'
 import { buildPostJsonLd } from '@/lib/blog-schema'
@@ -91,6 +92,7 @@ export default async function BlogPostPage({ params }: Params) {
       <article>
         <PostBody post={prepareBlogHtml(raw)} />
       </article>
+      <BlogPostTracker slug={post.slug} category={post.category} />
 
       {/* MORE POSTS */}
       {related.length > 0 && (
