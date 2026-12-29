@@ -32,6 +32,7 @@ const breadcrumbSchema = {
   ],
 }
 
+// Projects without a case-study page (featured: false) link to their YouTube video.
 const projects = [
   {
     client: 'MCMC',
@@ -98,7 +99,7 @@ const projects = [
     title: 'AirAsia Supersale',
     category: 'Virtual Production',
     stat: 'ARVENA platform · branded live stream',
-    href: '/work',
+    href: 'https://www.youtube.com/watch?v=DPJieWjycu8',
     image: '/images/airasia-supersale/airasia-supersale_thumb.jpg',
     youtubeId: 'DPJieWjycu8',
     featured: false,
@@ -108,7 +109,7 @@ const projects = [
     title: 'Sunway Wishing Well',
     category: 'AR Interactive LED',
     stat: 'AR + LED interactive installation',
-    href: '/work',
+    href: 'https://www.youtube.com/watch?v=uCV_ouHd1_w',
     image: '/images/sunway-wishing-well/sunway-wishing-well_thumb.jpg',
     youtubeId: 'uCV_ouHd1_w',
     featured: false,
@@ -118,7 +119,7 @@ const projects = [
     title: 'Hologram Stewardess',
     category: 'AI Hologram',
     stat: 'Deployed at MATIC KL',
-    href: '/work',
+    href: 'https://www.youtube.com/watch?v=ARaygC4XJ5U',
     image: '/images/hologram-stewardess/hologram-stewardess_thumb.jpg',
     youtubeId: 'ARaygC4XJ5U',
     youtubeIdSecondary: '8av3k7-6tmg',
@@ -129,7 +130,7 @@ const projects = [
     title: 'PNB 118 Stories',
     category: 'Interactive Wall',
     stat: 'Largest interactive installation for PNB 118 tower',
-    href: '/work',
+    href: 'https://www.youtube.com/watch?v=ezLgmijHWRI',
     image: '/images/pnb-118-stories/pnb-118-stories_thumb.jpg',
     youtubeId: 'ezLgmijHWRI',
     featured: false,
@@ -139,7 +140,7 @@ const projects = [
     title: 'VR Training',
     category: 'VR Training',
     stat: 'Forklift simulation · safety training',
-    href: '/work',
+    href: 'https://www.youtube.com/watch?v=MoFESfgjgDE',
     image: '/images/sime-darby-vr-training/sime-darby-vr-training_thumb.jpg',
     youtubeId: 'MoFESfgjgDE',
     featured: false,
@@ -149,7 +150,7 @@ const projects = [
     title: 'EEG Brainwave Art',
     category: 'Interactive Installation',
     stat: 'EEG brainwave generative art · Singapore',
-    href: '/work',
+    href: 'https://www.youtube.com/watch?v=GKMJ47xKQ3c',
     image: '/images/eeg-brainwave-art/eeg-brainwave-art_thumb.jpg',
     youtubeId: 'GKMJ47xKQ3c',
     featured: false,
@@ -159,7 +160,7 @@ const projects = [
     title: 'VR Putting Challenge',
     category: 'VR Experience',
     stat: 'ECCO VR activation · Singapore',
-    href: '/work',
+    href: 'https://www.youtube.com/watch?v=BTumEJQTIVc',
     image: '/images/ecco-vr-putting/ecco-vr-putting_thumb.jpg',
     youtubeId: 'BTumEJQTIVc',
     youtubeIdSecondary: '0ki23QmJS1s',
@@ -170,7 +171,7 @@ const projects = [
     title: 'VR Earthquake Simulation',
     category: 'VR Training',
     stat: 'Disaster preparedness VR · Japan',
-    href: '/work',
+    href: 'https://www.youtube.com/watch?v=sc59WclFLog',
     image: '/images/tokyo-vr-earthquake/tokyo-vr-earthquake_thumb.jpg',
     youtubeId: 'sc59WclFLog',
     featured: false,
@@ -180,7 +181,7 @@ const projects = [
     title: 'VR Experience',
     category: 'VR Experience',
     stat: 'VR activation · sneaker festival KL',
-    href: '/work',
+    href: 'https://www.youtube.com/watch?v=-GrZFwLmAr0',
     image: '/images/sneakerlah-vr/sneakerlah-vr_thumb.jpg',
     youtubeId: '-GrZFwLmAr0',
     featured: false,
@@ -190,7 +191,7 @@ const projects = [
     title: 'Projection Mapping',
     category: 'Projection Mapping',
     stat: 'Georgetown Festival competition win',
-    href: '/work',
+    href: 'https://www.youtube.com/watch?v=bdcofqr7Hu4',
     image: '/images/georgetown-projection/georgetown-projection_thumb.png',
     youtubeId: 'bdcofqr7Hu4',
     featured: false,
@@ -200,7 +201,7 @@ const projects = [
     title: 'Projection Mapping (×2)',
     category: 'Projection Mapping',
     stat: '2 landmark projection projects',
-    href: '/work',
+    href: 'https://www.youtube.com/watch?v=iGEyKhjoyXc',
     image: '/images/sarawak-projection/sarawak-projection_thumb.png',
     youtubeId: 'iGEyKhjoyXc',
     featured: false,
@@ -210,7 +211,7 @@ const projects = [
     title: 'Experimental Digital Stage',
     category: 'Virtual Production',
     stat: 'ARVENA live music immersive stage',
-    href: '/work',
+    href: 'https://www.youtube.com/watch?v=EBA4xa7uOX4',
     image: '/images/silau-maya-stage/silau-maya-stage_thumb.jpg',
     youtubeId: 'EBA4xa7uOX4',
     featured: false,
@@ -220,7 +221,7 @@ const projects = [
     title: 'Mobile Legends SupremaSEA',
     category: 'Virtual Production',
     stat: 'Unreal Engine music video production',
-    href: '/work',
+    href: 'https://www.youtube.com/watch?v=nf2AD52UUZs',
     image: '/images/mobile-legends-supremasea/mobile-legends-supremasea_thumb.jpg',
     youtubeId: 'nf2AD52UUZs',
     featured: false,
@@ -230,7 +231,7 @@ const projects = [
     title: 'Shayla Sis Shayla',
     category: 'AI Virtual Influencer',
     stat: 'AI virtual influencer campaign',
-    href: '/work',
+    href: 'https://www.youtube.com/watch?v=kmvf2IjQdNI',
     image: '/images/shayla-sis-shayla/shayla-sis-shayla_thumb.jpg',
     youtubeId: 'kmvf2IjQdNI',
     featured: false,
@@ -362,6 +363,8 @@ export default function WorkPage() {
               <Link
                 key={p.title + i}
                 href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-start justify-between gap-6 border-b border-white/10 py-6 group hover:bg-surface/50 px-4 -mx-4 transition-colors"
               >
                 <div className="flex items-start gap-6">
@@ -386,7 +389,7 @@ export default function WorkPage() {
                 </div>
                 <div className="text-right flex-shrink-0">
                   <p className="font-sans text-[12px] text-edt-grey/60 hidden sm:block max-w-[200px]">{p.stat}</p>
-                  <span className="btn-ghost text-[11px] mt-2 inline-block">View →</span>
+                  <span className="btn-ghost text-[11px] mt-2 inline-block">Watch ↗</span>
                 </div>
               </Link>
             ))}

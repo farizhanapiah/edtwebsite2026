@@ -211,7 +211,7 @@ export default function RetailMallsPage() {
                 name: 'RiaReality',
                 tagline: 'MR Experiences for Concourses',
                 desc: 'Mixed reality games and interactive experiences for mall concourses and retail brand activations.',
-                href: '/products/riareality',
+                href: '/products/riaReality',
               },
             ].map((product) => (
               <Link

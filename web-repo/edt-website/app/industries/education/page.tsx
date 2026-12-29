@@ -34,7 +34,7 @@ export default function EducationPage() {
             <Link href="/contact" className="btn-primary">
               Request a Demo
             </Link>
-            <Link href="/products/riareality" className="btn-ghost">
+            <Link href="/products/riaReality" className="btn-ghost">
               Explore RiaReality
             </Link>
           </div>
@@ -211,7 +211,7 @@ export default function EducationPage() {
                 name: 'RiaReality',
                 tagline: 'MR Educational Platform',
                 desc: 'Mixed reality modules for science, geography, and interactive learning. Deployable in classrooms, museums, and learning centres.',
-                href: '/products/riareality',
+                href: '/products/riaReality',
               },
               {
                 name: 'WayangMind',

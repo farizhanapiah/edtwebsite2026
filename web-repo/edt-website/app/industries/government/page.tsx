@@ -188,7 +188,7 @@ export default function GovernmentPage() {
                 name: 'RiaReality',
                 tagline: 'MR & AR Platform',
                 desc: 'Mixed reality experiences for public engagement, civic education, and interactive exhibitions. Browser-based, no app required.',
-                href: '/products/riareality',
+                href: '/products/riaReality',
               },
             ].map((product) => (
               <Link
