@@ -100,14 +100,6 @@ export default function MimpiLabPage() {
           </p>
           <div className="flex flex-wrap gap-4">
             <Link href="/contact" className="btn-primary">Deploy MimpiLab →</Link>
-            <a
-              href="https://www.mlbb.my"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost"
-            >
-              Try It at mlbb.my ↗
-            </a>
           </div>
         </div>
       </section>
@@ -126,20 +118,8 @@ export default function MimpiLabPage() {
               <p className="font-sans text-[16px] text-edt-grey leading-relaxed mb-6">
                 MimpiLab is EDT's AI-powered photobooth product. Visitors step up, take a photo, and within seconds receive a fully AI-generated image that places them inside a custom-designed visual world — your campaign theme, your brand colours, your story.
               </p>
-              <p className="font-sans text-[16px] text-edt-grey leading-relaxed mb-6">
-                Unlike traditional photobooths that overlay a static backdrop, MimpiLab generates a unique compositional image for every visitor — meaning no two outputs are identical, while all remain firmly within your visual brief.
-              </p>
               <p className="font-sans text-[16px] text-edt-grey leading-relaxed">
-                Try a live demo at{' '}
-                <a
-                  href="https://www.mlbb.my"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-edt-blue hover:underline"
-                >
-                  www.mlbb.my
-                </a>
-                .
+                Unlike traditional photobooths that overlay a static backdrop, MimpiLab generates a unique compositional image for every visitor — meaning no two outputs are identical, while all remain firmly within your visual brief.
               </p>
             </div>
             <div className="border border-white/10 p-8">

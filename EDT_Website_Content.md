@@ -732,8 +732,6 @@ Both options are available. Short-term hire for events, and full system purchase
 
 MimpiLab is an AI-powered photo experience that places guests inside fully themed, brand-accurate environments — generated in real time by generative AI. No green screens, no generic overlays. Just beautiful, shareable AI images that look like they were professionally produced.
 
-Try it: www.mlbb.my
-
 ---
 
 ## Who It's For
