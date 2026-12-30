@@ -32,7 +32,7 @@ const breadcrumbSchema = {
   ],
 }
 
-// Projects without a case-study page (featured: false) link to their YouTube video.
+// Projects without a case-study page link to their YouTube video.
 const projects = [
   {
     client: 'MCMC',
@@ -363,8 +363,7 @@ export default function WorkPage() {
               <Link
                 key={p.title + i}
                 href={p.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(p.href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                 className="flex items-start justify-between gap-6 border-b border-white/10 py-6 group hover:bg-surface/50 px-4 -mx-4 transition-colors"
               >
                 <div className="flex items-start gap-6">
@@ -389,7 +388,7 @@ export default function WorkPage() {
                 </div>
                 <div className="text-right flex-shrink-0">
                   <p className="font-sans text-[12px] text-edt-grey/60 hidden sm:block max-w-[200px]">{p.stat}</p>
-                  <span className="btn-ghost text-[11px] mt-2 inline-block">Watch ↗</span>
+                  <span className="btn-ghost text-[11px] mt-2 inline-block">{p.href.startsWith('/') ? 'View →' : 'Watch ↗'}</span>
                 </div>
               </Link>
             ))}
