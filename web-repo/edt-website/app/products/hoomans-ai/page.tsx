@@ -128,9 +128,6 @@ export default function HoomansAiPage() {
           </p>
           <div className="flex flex-wrap gap-4">
             <Link href="/contact" className="btn-primary">Deploy Hoomans.ai →</Link>
-            <a href="https://hoomans.ai" target="_blank" rel="noopener noreferrer" className="btn-ghost">
-              Visit Hoomans.ai ↗
-            </a>
           </div>
         </div>
       </section>
