@@ -199,6 +199,30 @@ const clients = [
 
 const caseStudies = [
   {
+    badge: 'Brand Activation',
+    client: 'U Mobile',
+    title: 'A rally game for the film TERBANG, built in two weeks.',
+    stats: ['2,984 races finished', '2-week build'],
+    href: '/work/u-mobile-terbang',
+    image: '/images/u-mobile-terbang/u-mobile-terbang_thumb.jpg',
+  },
+  {
+    badge: 'Brand Activation',
+    client: 'FamilyMart',
+    title: 'The oden counter, turned into a touchscreen game.',
+    stats: ['6,847 games played', '5 days'],
+    href: '/work/familymart-oden-rush',
+    image: '/images/familymart-oden-rush/familymart-oden-rush_thumb.jpg',
+  },
+  {
+    badge: 'Brand Activation',
+    client: 'JD Sports',
+    title: 'An arcade rhythm game that filled the CRM.',
+    stats: ['4,000+ players', '1 weekend'],
+    href: '/work/jd-sports-hit-the-beat',
+    image: '/images/jd-sports-hit-the-beat/jd-sports-hit-the-beat_thumb.jpg',
+  },
+  {
     badge: 'VR Training',
     client: 'MCMC',
     title: 'VR onboarding that set a Malaysian record.',

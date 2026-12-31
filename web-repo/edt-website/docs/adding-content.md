@@ -108,6 +108,10 @@ Confirm your `public/images/<slug>/` folder contains every file from the asset c
 
 ### Step 2 — Pick a template and copy it
 
+**Quickest option:** copy [`app/work/u-mobile-terbang/page.tsx`](../app/work/u-mobile-terbang/page.tsx) and replace the text. The layout comes from [`components/CaseStudyPage.tsx`](../components/CaseStudyPage.tsx), and it only needs `<slug>_thumb.jpg` and `<slug>_gallery_01.jpg` onwards. Then add the page to `app/sitemap.ts` and skip to Step 4.
+
+For a hand-built page instead:
+
 The repo has six case-study pages of varying complexity. Pick the one closest to what you're building and copy it:
 
 | Template | Length | Best for |

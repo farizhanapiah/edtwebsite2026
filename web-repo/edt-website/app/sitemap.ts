@@ -24,6 +24,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/careers', priority: 0.7, changeFrequency: 'monthly' },
 
     // Case studies
+    { path: '/work/u-mobile-terbang', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/work/familymart-oden-rush', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/work/jd-sports-hit-the-beat', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/work/ijm-road-safety-vr', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/work/metahrise', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/work/arfestkl', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/work/ikat', priority: 0.8, changeFrequency: 'monthly' },
