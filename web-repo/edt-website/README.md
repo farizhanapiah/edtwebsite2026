@@ -20,7 +20,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - `lib/` — Site-wide constants, schema helpers, SEO utilities.
 - `public/` — Static assets (images, SVG icons, favicon, small `.webm` service-tile loops).
 
-Case-study videos are embedded from YouTube (see `components/YouTubeEmbed.tsx` and the `youtubeId` field on each project in `app/work/page.tsx`); raw video files are kept out of the repo via `.gitignore` to stay under GitHub's 100MB-per-file limit.
+Case-study videos are embedded from YouTube (see `components/YouTubeEmbed.tsx` and the `videos` field on each project in `lib/work.ts`); raw video files are kept out of the repo via `.gitignore` to stay under GitHub's 100MB-per-file limit.
 
 ## Deployment
 

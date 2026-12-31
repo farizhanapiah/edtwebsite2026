@@ -12,10 +12,10 @@ All work-related content lives under [`app/work/`](../app/work/). Two layers exi
 
 | Layer | What it is | Where it lives |
 |---|---|---|
-| **Work index** | The grid of project cards at `/work` | [`app/work/page.tsx`](../app/work/page.tsx), inline `projects` array (lines 10–191) |
+| **Work index** | The grid of project cards at `/work` | [`lib/work.ts`](../lib/work.ts), `projects` array (rendered by [`components/WorkGrid.tsx`](../components/WorkGrid.tsx)) |
 | **Case-study page** | The full project page at `/work/<slug>` | `app/work/<slug>/page.tsx` (one folder per project) |
 
-A project can exist on the index *without* a case-study page — most current entries do. Their `href` simply points back to `/work`. When you're ready to write a full case study for one of those, you create the folder and update its `href`.
+A project can exist on the index *without* a case-study page — most current entries do. They have no `href`, so clicking the card plays the project's YouTube video on the page. When you're ready to write a full case study for one of those, you create the folder and add its `href`.
 
 There is **no shared `CaseStudyLayout` component**. Each case-study page is a hand-composed `page.tsx`, but they all use the same Tailwind tokens so they look cohesive.
 
@@ -62,17 +62,18 @@ The slug is your kebab-case project identifier (e.g. `tokyo-vr-earthquake`).
 
 ### Step 2 — Add the entry to the projects array
 
-Open [`app/work/page.tsx`](../app/work/page.tsx) and add a new object to the `projects` array (between lines 10–191). Use this shape:
+Open [`lib/work.ts`](../lib/work.ts) and add a new object to the `projects` array. Use this shape:
 
 ```ts
 {
   client: 'Client Name',                    // shown above the title
   title: 'Project Title',                   // big card label
   category: 'VR Training',                  // shown as the badge
+  tags: ['AR / VR'],                        // filter buttons it appears under
   stat: 'Headline metric or short subline', // one-line achievement
-  href: '/work',                            // until you build a case-study page, point here
   image: '/images/<slug>/<slug>_thumb.jpg', // matches the file you added in Step 1
-  featured: false,                          // true puts it in the top-3 featured grid
+  videos: ['qrjOlbzd8rQ'],                  // YouTube video IDs, main video first
+  featured: true,                           // optional: puts it in the featured grid
 }
 ```
 
@@ -80,7 +81,7 @@ Place the entry where you want it to appear — order in the array determines or
 
 ### Step 3 (optional) — Add a new category to the filter chips
 
-If your project's `category` value isn't already represented in the filter row at [`app/work/page.tsx` line 193](../app/work/page.tsx), add it to that `categories` array.
+The filter buttons come from `WORK_CATEGORIES` in [`lib/work.ts`](../lib/work.ts). Add a new one there, then use it in `tags`.
 
 ### Step 4 — Verify
 
@@ -181,10 +182,10 @@ Working from `metahrise` as the reference, make these edits **in order** (line n
 
 ### Step 4 — Wire it into the work index
 
-Open [`app/work/page.tsx`](../app/work/page.tsx). Find the entry for this project in the `projects` array. Change its `href`:
+Open [`lib/work.ts`](../lib/work.ts). Find the entry for this project in the `projects` array. Add its `href`:
 
 ```ts
-href: '/work/<slug>',   // was: '/work'
+href: '/work/<slug>',
 ```
 
 If no entry exists yet, add one following Section 2 above (with `href` already pointing to `/work/<slug>`).
@@ -224,7 +225,7 @@ Then check:
 
 - **Folder name must equal the `href` slug.** If `href` is `/work/foo-bar` then the folder must be `app/work/foo-bar/`. A mismatch produces a 404 with no obvious error.
 - **Image extensions must match the actual file.** Most thumbnails are `.jpg` but a few are `.png`. Whatever you save, reference that exact extension in the `image` field on the index and inside the case-study page.
-- **`featured: true`** puts the project in the top 3-up grid on `/work`. Only set it on three projects at a time, or the layout shows extras below.
+- **`featured: true`** puts the project in the top 3-up grid on `/work`. Keep the number a multiple of three so the rows stay full.
 - **Asset filenames are case-sensitive on Vercel** even though they may not be locally on macOS. Stick to lowercase-with-hyphens for slugs and the underscore-suffix convention for filenames.
 - **No dynamic routing.** Adding a new case study always means creating a new folder + `page.tsx`. There is no `[slug]/page.tsx` shortcut for case studies.
 
