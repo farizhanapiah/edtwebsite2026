@@ -77,7 +77,7 @@ Open [`lib/work.ts`](../lib/work.ts) and add a new object to the `projects` arra
 }
 ```
 
-Place the entry where you want it to appear — order in the array determines order on the page.
+Place the entry where you want it to appear — order in the array determines order on the page. Then set `WORK_UPDATED` at the top of the file to today's date, so Google knows the page changed.
 
 ### Step 3 (optional) — Add a new category to the filter chips
 

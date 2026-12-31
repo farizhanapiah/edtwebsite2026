@@ -1,3 +1,6 @@
+/** Date of the last change to the project list. Sent to Google in the sitemap. */
+export const WORK_UPDATED = '2026-12-31'
+
 export const WORK_CATEGORIES = [
   'Activations',
   'AR / VR',

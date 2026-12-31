@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getLivePosts } from '@/lib/blog'
 import { SITE_URL } from '@/lib/seo'
+import { WORK_UPDATED } from '@/lib/work'
 
 
 export const revalidate = 3600
@@ -67,11 +68,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }, undefined)
 
   return [
-    // Static pages carry no lastmod: we don't track when their copy changes,
+    // Static pages other than /work carry no lastmod: we don't track when their copy changes,
     // and a lastmod that's always "now" teaches crawlers to ignore it.
     ...routes.map(({ path, priority, changeFrequency }) => ({
       url: `${SITE_URL}${path}`,
       ...(path === '/blog' && newestPost ? { lastModified: newestPost } : {}),
+      ...(path === '/work' ? { lastModified: WORK_UPDATED } : {}),
       changeFrequency,
       priority,
     })),
