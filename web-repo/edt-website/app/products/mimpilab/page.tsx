@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import ProductVideo from '@/components/ProductVideo'
 
 export const metadata: Metadata = {
   title: 'MimpiLab | AI Photobooth Malaysia | Branded AI Photos for Events',
@@ -147,6 +148,16 @@ export default function MimpiLabPage() {
           </div>
         </div>
       </section>
+
+      {/* VIDEO */}
+      <ProductVideo
+        videoId="XJVHC43iKTM"
+        uploadDate="2026-02-07"
+        title="MimpiLab AI Photobooth activations in Doha, Qatar"
+        label="See It in Action"
+        heading="From Kuala Lumpur to Doha"
+        text="MimpiLab AI photobooth activations in Doha, Qatar, delivered in collaboration with Descifer."
+      />
 
       {/* WHO IT'S FOR */}
       <section className="bg-edt-black py-20 lg:py-28 border-b border-white/10">

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import ProductVideo from '@/components/ProductVideo'
 
 export const metadata: Metadata = {
   title: 'RiaReality | Mixed Reality Platform Malaysia | MR Games & Education',
@@ -112,7 +113,7 @@ export default function RiaRealityPage() {
               </div>
               <div className="space-y-4">
                 {[
-                  ['Headset Required', 'No — screen-based MR'],
+                  ['Headset Required', 'No — Meta Quest 3 optional'],
                   ['App Download', 'No — walk-in experience'],
                   ['Platforms', 'Gaming, Education, Real Estate, Heritage'],
                   ['Multiplayer', 'Up to 4 simultaneous players'],
@@ -129,6 +130,16 @@ export default function RiaRealityPage() {
           </div>
         </div>
       </section>
+
+      {/* VIDEO */}
+      <ProductVideo
+        videoId="1NhRqNN20I4"
+        uploadDate="2026-12-21"
+        title="RiaReality mixed reality games on Meta Quest 3"
+        label="Optional Headset Mode"
+        heading="Four Games, One Link, Nothing to Install"
+        text="Want to go further? RiaReality games can also run on Meta Quest 3, straight from the headset’s web browser. Players open a link, join the same room and take turns at bow and arrow, cornhole, bowling and basketball."
+      />
 
       {/* EXPERIENCE CATALOGUE */}
       <section className="bg-edt-black py-20 lg:py-28 border-b border-white/10">
