@@ -23,7 +23,7 @@ Clients include Petronas, AirAsia, Malaysia Airlines, Sunway, MCMC, New Balance,
 
 ## Products
 
-- [RiaReality](https://www.weareedt.com/products/riaReality): Mixed-reality platform for physical spaces (games, education, real estate, heritage).
+- [RiaReality](https://www.weareedt.com/products/riaReality): Mixed-reality platform for physical spaces, played on Meta Quest 3 headsets (games, education, real estate, heritage).
 - [Hoomans.ai](https://www.weareedt.com/products/hoomans-ai): AI-powered holographic avatars with RAG knowledge base and TTS voice.
 - [MimpiLab](https://www.weareedt.com/products/mimpilab): AI photobooth with brand-controllable themed photos.
 - [CheritAR](https://www.weareedt.com/products/cheritar): AR avatars that give heritage landmarks a voice.

@@ -4,7 +4,7 @@ import ProductVideo from '@/components/ProductVideo'
 
 export const metadata: Metadata = {
   title: 'RiaReality | Mixed Reality Platform Malaysia | MR Games & Education',
-  description: "RiaReality is EDT's Mixed Reality platform for physical spaces. MR games, education, real estate visualization, and heritage experiences — no headset required.",
+  description: "RiaReality is EDT's Mixed Reality platform for physical spaces. MR games, education, real estate visualization, and heritage experiences on Meta Quest 3.",
   alternates: { canonical: '/products/riaReality' },
 }
 
@@ -75,10 +75,10 @@ export default function RiaRealityPage() {
             Product
           </span>
           <h1 className="display-lg text-white max-w-[700px] mb-6">
-            Mixed Reality for Physical Spaces. No Headset.
+            Mixed Reality That Plays in Your Real Space.
           </h1>
           <p className="font-sans text-[17px] text-edt-grey leading-relaxed max-w-[580px] mb-10">
-            RiaReality is EDT's Mixed Reality platform that overlays interactive digital worlds onto real environments — for gaming, education, real estate, and heritage experiences. Accessible to anyone. Deployable anywhere.
+            RiaReality is EDT's Mixed Reality platform. Put on a headset and digital games, lessons and buildings appear in the room around you, while you still see the real space and the people in it.
           </p>
           <Link href="/contact" className="btn-primary">Deploy RiaReality →</Link>
         </div>
@@ -93,16 +93,16 @@ export default function RiaRealityPage() {
                 What It Is
               </span>
               <h2 className="display-md text-white mb-8">
-                Real Spaces. Digital Worlds. No Hardware Barrier.
+                Real Spaces. Digital Worlds. One Headset.
               </h2>
               <p className="font-sans text-[16px] text-edt-grey leading-relaxed mb-6">
-                RiaReality uses large-format screens, camera tracking, and real-time rendering to create Mixed Reality experiences that feel physical and immediate — without requiring visitors to wear any headset or download any app.
+                RiaReality runs on Meta Quest 3, a mixed reality headset that shows the real room and places digital objects inside it. Players have nothing to install on their own phones.
               </p>
               <p className="font-sans text-[16px] text-edt-grey leading-relaxed mb-6">
-                The visitor steps into the space, and the environment responds to their presence and movement in real time. Digital objects occupy the physical room. Interactions happen naturally — through gesture, motion, or touch.
+                Players put on the headset and the game responds to their movement in real time. Digital objects sit in the physical room, and people reach, throw, catch and aim the way they would in real life.
               </p>
               <p className="font-sans text-[16px] text-edt-grey leading-relaxed">
-                The result: immersive, accessible experiences that work for every age group and technical ability — from five-year-olds to C-suite executives.
+                The result is a short, social experience with simple onboarding, so first-time headset users can join in quickly.
               </p>
             </div>
             <div className="border border-white/10 p-8">
@@ -113,8 +113,8 @@ export default function RiaRealityPage() {
               </div>
               <div className="space-y-4">
                 {[
-                  ['Headset Required', 'No — Meta Quest 3 optional'],
-                  ['App Download', 'No — walk-in experience'],
+                  ['Headset', 'Required — Meta Quest 3'],
+                  ['App Download', 'None for players'],
                   ['Platforms', 'Gaming, Education, Real Estate, Heritage'],
                   ['Multiplayer', 'Up to 4 simultaneous players'],
                   ['Setup Time', '2–4 hours on-site'],
@@ -136,9 +136,9 @@ export default function RiaRealityPage() {
         videoId="1NhRqNN20I4"
         uploadDate="2026-12-21"
         title="RiaReality mixed reality games on Meta Quest 3"
-        label="Optional Headset Mode"
+        label="See It in Action"
         heading="Four Games, One Link, Nothing to Install"
-        text="Want to go further? RiaReality games can also run on Meta Quest 3, straight from the headset’s web browser. Players open a link, join the same room and take turns at bow and arrow, cornhole, bowling and basketball."
+        text="These four RiaReality games run straight from the web browser on Meta Quest 3. Players open a link, join the same room and take turns at bow and arrow, cornhole, bowling and basketball."
       />
 
       {/* EXPERIENCE CATALOGUE */}

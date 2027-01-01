@@ -113,7 +113,7 @@ export default function GovernmentPage() {
               {
                 title: 'AR Public Engagement',
                 desc: 'Location-aware AR experiences for public spaces — city heritage trails, national day celebrations, and civic education campaigns. QR-activated, browser-based, deployable anywhere.',
-                tags: ['WebAR', 'Civic Engagement', 'RiaReality'],
+                tags: ['WebAR', 'Civic Engagement', 'Heritage Trails'],
               },
             ].map((sol) => (
               <div key={sol.title} className="bg-surface border border-white/10 p-8">
@@ -186,8 +186,8 @@ export default function GovernmentPage() {
               },
               {
                 name: 'RiaReality',
-                tagline: 'MR & AR Platform',
-                desc: 'Mixed reality experiences for public engagement, civic education, and interactive exhibitions. Browser-based, no app required.',
+                tagline: 'Mixed Reality Platform',
+                desc: 'Mixed reality experiences for public engagement, civic education, and interactive exhibitions, played on Meta Quest 3 headsets.',
                 href: '/products/riaReality',
               },
             ].map((product) => (

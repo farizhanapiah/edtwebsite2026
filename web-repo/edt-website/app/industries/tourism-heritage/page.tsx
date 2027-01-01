@@ -129,9 +129,9 @@ export default function TourismHeritagePage() {
               },
               {
                 title: 'AI Avatar Guides',
-                desc: 'Digital human guides powered by RiaReality or Hoomans.ai — deployed on screens, kiosks, or as AR overlays to answer visitor questions in natural language across multiple languages.',
+                desc: 'Digital human guides powered by Hoomans.ai — deployed on screens, kiosks, or as AR overlays to answer visitor questions in natural language across multiple languages.',
                 badge: 'Product',
-                href: '/products/riaReality',
+                href: '/products/hoomans-ai',
               },
             ].map((sol) => (
               <Link
@@ -215,8 +215,8 @@ export default function TourismHeritagePage() {
               },
               {
                 name: 'RiaReality',
-                tagline: 'AI Guide & MR Platform',
-                desc: 'AI-powered digital guides and mixed reality educational experiences. Deployable on screens, kiosks, or as AR overlays.',
+                tagline: 'Mixed Reality Platform',
+                desc: 'Mixed reality experiences that place heritage stories and 3D reconstructions in the real space, seen through a headset.',
                 href: '/products/riaReality',
               },
             ].map((product) => (

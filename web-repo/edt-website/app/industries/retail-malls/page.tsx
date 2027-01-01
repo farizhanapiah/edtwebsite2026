@@ -115,7 +115,7 @@ export default function RetailMallsPage() {
               },
               {
                 title: 'RiaReality MR Concourse Games',
-                desc: 'Mixed reality games and interactive experiences deployable in mall concourses — AR treasure hunts, MR sports experiences, and location-aware digital activations that bring families and groups to specific zones.',
+                desc: 'Multiplayer mixed reality games for mall concourses, from Durian Dash to bowling and basketball. Shoppers put on a headset and play together in the real space.',
                 tags: ['Mixed Reality', 'Concourse Activation', 'Family Engagement'],
               },
               {
@@ -210,7 +210,7 @@ export default function RetailMallsPage() {
               {
                 name: 'RiaReality',
                 tagline: 'MR Experiences for Concourses',
-                desc: 'Mixed reality games and interactive experiences for mall concourses and retail brand activations.',
+                desc: 'Headset-based mixed reality games for mall concourses and retail brand activations.',
                 href: '/products/riaReality',
               },
             ].map((product) => (

@@ -126,7 +126,7 @@ export default function EducationPage() {
               },
               {
                 title: 'RiaReality — MR Educational Modules',
-                desc: 'Mixed reality science and geography modules that overlay 3D educational content onto physical environments. Students interact with AR models of the solar system, human anatomy, historical maps, and more.',
+                desc: 'Mixed reality science and geography modules that overlay 3D educational content onto physical environments. Students wear a headset and interact with 3D models of the solar system, human anatomy, historical maps, and more.',
                 tags: ['Science', 'Geography', 'MR Classroom'],
               },
               {
@@ -210,7 +210,7 @@ export default function EducationPage() {
               {
                 name: 'RiaReality',
                 tagline: 'MR Educational Platform',
-                desc: 'Mixed reality modules for science, geography, and interactive learning. Deployable in classrooms, museums, and learning centres.',
+                desc: 'Headset-based mixed reality modules for science, geography, and interactive learning. Deployable in classrooms, museums, and learning centres.',
                 href: '/products/riaReality',
               },
               {

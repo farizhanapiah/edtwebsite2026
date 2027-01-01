@@ -99,7 +99,7 @@ export const PRODUCTS = [
     slug: '/products/riaReality',
     badge: 'Platform',
     useCases: ['Entertainment & Events', 'Education & Training', 'Sales Visualization', 'Heritage & Tourism'],
-    highlights: ['Games: Durian Dash, Spooky Smash, Skyscrapers, Milky Way', 'Multiplayer XR interactions', 'Physical space spatial tracking', 'No app download needed'],
+    highlights: ['Games: Durian Dash, Spooky Smash, Skyscrapers, Milky Way', 'Multiplayer XR interactions', 'Physical space spatial tracking', 'Played on Meta Quest 3'],
   },
   {
     id: 'hoomans-ai',

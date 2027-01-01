@@ -17,7 +17,7 @@ const products = [
     title: 'RiaReality',
     tagline: 'The one-hand-onboarding mixed reality platform for physical spaces.',
     apps: ['Entertainment', 'Education', 'Real Estate', 'Heritage'],
-    highlight: 'Multiplayer MR games, spatial tracking, no headset needed',
+    highlight: 'Multiplayer MR games, spatial tracking, played on Meta Quest 3',
     href: '/products/riaReality',
     accent: '#2D2DFF',
     image: '/images/products/riareality_thumb.jpg',
