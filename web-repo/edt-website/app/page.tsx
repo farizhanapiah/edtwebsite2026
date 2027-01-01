@@ -178,6 +178,13 @@ const products = [
     href: '/products/arvena',
     image: '/images/products/arvena_thumb.jpg',
   },
+  {
+    badge: 'In Development',
+    title: 'KITARIO',
+    desc: 'Team-building in your meeting room. Played on phones, with a report for HR.',
+    href: '/products/kitario',
+    image: '/images/products/kitario_thumb.jpg',
+  },
 ]
 
 const clients = [
@@ -354,7 +361,7 @@ export default function HomePage() {
               <span className="font-sans text-[11px] font-semibold tracking-[0.12em] uppercase text-edt-blue">
                 Products
               </span>
-              <h2 className="display-md text-white mt-4">Six platforms.<br />One ecosystem.</h2>
+              <h2 className="display-md text-white mt-4">Seven platforms.<br />One ecosystem.</h2>
               <p className="font-sans text-[15px] text-edt-grey mt-4 max-w-[480px]">
                 EDT doesn&apos;t just deliver projects. We&apos;ve built products you can deploy, licence, and scale.
               </p>
@@ -369,9 +376,9 @@ export default function HomePage() {
               <Link
                 key={p.href}
                 href={p.href}
-                className="group border border-edt-blue/20 hover:border-edt-blue bg-edt-black flex flex-col transition-colors overflow-hidden"
+                className="group border border-edt-blue/20 hover:border-edt-blue bg-edt-black flex flex-col transition-colors overflow-hidden sm:last:col-span-2 lg:last:col-span-3"
               >
-                <div className="relative h-44 overflow-hidden bg-edt-blue/10">
+                <div className="relative h-44 lg:group-last:h-72 overflow-hidden bg-edt-blue/10">
                   <img
                     src={p.image}
                     alt={p.title}
@@ -382,7 +389,7 @@ export default function HomePage() {
                   <span className="edt-badge absolute top-4 left-4 z-10">{p.badge}</span>
                 </div>
                 <div className="p-6 lg:p-8 flex flex-col gap-4 flex-1">
-                  <h3 className="display-sm text-white">{p.title}</h3>
+                  <h3 className="display-sm lg:text-[clamp(18px,2vw,32px)]! text-white">{p.title}</h3>
                   <p className="font-sans text-[13px] text-edt-grey leading-relaxed flex-1">
                     {p.desc}
                   </p>

@@ -47,7 +47,7 @@ export const PAGE_SEO: Record<string, { title: string; description: string; path
   },
   products: {
     title: 'Products | RiaReality, Hoomans.ai, MimpiLab, CheritAR & More',
-    description: 'Six flagship immersive technology platforms built by EDT. From AI holographic avatars to mixed reality gaming to VR mental wellness.',
+    description: 'Seven flagship immersive technology platforms built by EDT. From AI holographic avatars to mixed reality gaming to VR mental wellness.',
     path: '/products',
   },
   work: {

@@ -29,6 +29,7 @@ Clients include Petronas, AirAsia, Malaysia Airlines, Sunway, MCMC, New Balance,
 - [CheritAR](https://www.weareedt.com/products/cheritar): AR avatars that give heritage landmarks a voice.
 - [WayangMind](https://www.weareedt.com/products/wayangmind): VR mental wellness with AI-personalised guided sessions.
 - [ARVENA](https://www.weareedt.com/products/arvena): Virtual production platform replacing physical sets with Unreal Engine.
+- [KITARIO](https://www.weareedt.com/products/kitario): Facilitated team-building games played on phones and a big screen, with a report for HR (in development, waitlist open).
 
 ## Case Studies
 

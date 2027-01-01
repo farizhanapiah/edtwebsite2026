@@ -22,7 +22,7 @@ export default function CorporateEventsPage() {
             <span className="text-edt-grey/40">→</span>
             <span className="edt-badge">Corporate & Brand Events</span>
           </div>
-          <h1 className="display-xl font-display uppercase mb-6 max-w-4xl">
+          <h1 className="display-xl max-sm:text-[32px]! font-display uppercase mb-6 max-w-4xl">
             Corporate &amp; Brand Events
           </h1>
           <p className="text-xl text-edt-grey max-w-2xl leading-relaxed">
@@ -85,7 +85,7 @@ export default function CorporateEventsPage() {
         <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
           <span className="edt-badge mb-6 inline-block">How EDT Helps</span>
           <h2 className="display-md font-display uppercase mb-12 max-w-2xl">
-            Five Ways EDT Makes Corporate Events Unforgettable
+            Six Ways EDT Makes Corporate Events Unforgettable
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {[
@@ -176,7 +176,7 @@ export default function CorporateEventsPage() {
       <section className="bg-edt-black py-24 border-b border-white/10">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
           <h2 className="display-md font-display uppercase mb-12">Relevant Products</h2>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {[
               {
                 name: 'MimpiLab',
@@ -195,6 +195,12 @@ export default function CorporateEventsPage() {
                 tagline: 'Virtual Production Stage',
                 desc: 'LED wall virtual production for product launches, media events, and live broadcast with cinematic LED environments.',
                 href: '/products/arvena',
+              },
+              {
+                name: 'KITARIO',
+                tagline: 'Team-Building · In Development',
+                desc: 'Facilitated team games in your own meeting room, played on phones and a big screen, with a report for HR. Join the waitlist for a free demo.',
+                href: '/products/kitario',
               },
             ].map((product) => (
               <Link

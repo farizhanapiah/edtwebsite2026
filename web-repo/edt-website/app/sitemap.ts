@@ -50,6 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/products/cheritar', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/products/wayangmind', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/products/arvena', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/products/kitario', priority: 0.7, changeFrequency: 'monthly' },
 
     // Industries
     { path: '/industries/corporate-events', priority: 0.6, changeFrequency: 'monthly' },

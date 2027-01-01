@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Products | RiaReality, Hoomans.ai, MimpiLab, CheritAR, WayangMind, ARVENA',
+  title: 'Products | RiaReality, Hoomans.ai, MimpiLab, CheritAR, WayangMind, ARVENA, KITARIO',
   description:
     'Six immersive technology platforms built by EDT. From AI holographic avatars to mixed reality gaming, AI photobooths, heritage AR, VR wellness, and virtual production.',
   alternates: {
@@ -72,6 +72,16 @@ const products = [
     accent: '#FF2D2D',
     image: '/images/products/arvena_thumb.jpg',
   },
+  {
+    badge: 'Team-Building · In Development',
+    title: 'KITARIO',
+    tagline: 'Team-building in your meeting room, with a report for HR.',
+    apps: ['HR teams', 'Training providers', 'Company events'],
+    highlight: 'Played on phones and a big screen, facilitator-led, waitlist open',
+    href: '/products/kitario',
+    accent: '#2D2DFF',
+    image: '/images/products/kitario_thumb.jpg',
+  },
 ]
 
 export default function ProductsPage() {
@@ -97,7 +107,7 @@ export default function ProductsPage() {
             Our Products
           </span>
           <h1 className="display-lg text-white max-w-[700px] mb-6">
-            Six Platforms.<br />One Ecosystem.
+            Seven Platforms.<br />One Ecosystem.
           </h1>
           <p className="font-sans text-[17px] text-edt-grey leading-relaxed max-w-[560px]">
             EDT doesn&apos;t just deliver bespoke projects. We build and own reusable platforms —
@@ -114,7 +124,7 @@ export default function ProductsPage() {
               <Link
                 key={p.href}
                 href={p.href}
-                className="group border border-white/10 hover:border-edt-blue bg-surface flex flex-col gap-0 transition-colors overflow-hidden"
+                className="group border border-white/10 hover:border-edt-blue bg-surface flex flex-col gap-0 transition-colors overflow-hidden sm:last:col-span-2 lg:last:col-span-3"
               >
                 {/* Window chrome bar */}
                 <div className="window-bar">
@@ -127,7 +137,7 @@ export default function ProductsPage() {
                 </div>
 
                 {/* Thumbnail */}
-                <div className="h-44 bg-edt-blue/10 pixel-grid relative overflow-hidden">
+                <div className="h-44 lg:group-last:h-72 bg-edt-blue/10 pixel-grid relative overflow-hidden">
                   <img
                     src={p.image}
                     alt={`${p.title} thumbnail`}
@@ -138,7 +148,7 @@ export default function ProductsPage() {
 
                 <div className="p-6 lg:p-8 flex flex-col flex-1 gap-4">
                   <span className="edt-badge self-start">{p.badge}</span>
-                  <h2 className="display-sm text-white">{p.title}</h2>
+                  <h2 className="display-sm lg:text-[clamp(18px,2vw,32px)]! text-white">{p.title}</h2>
                   <p className="font-sans text-[14px] text-edt-grey leading-relaxed flex-1">
                     {p.tagline}
                   </p>

@@ -17,6 +17,7 @@ const productLinks = [
   { label: 'CheritAR', href: '/products/cheritar' },
   { label: 'WayangMind', href: '/products/wayangmind' },
   { label: 'ARVENA', href: '/products/arvena' },
+  { label: 'KITARIO', href: '/products/kitario' },
 ]
 
 const companyLinks = [

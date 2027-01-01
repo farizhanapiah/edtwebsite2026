@@ -337,7 +337,7 @@ export default function ContactPage() {
                 {
                   label: 'Our Products',
                   href: '/products',
-                  desc: 'MimpiLab, CheritAR, Hoomans.ai, ARVENA, RiaReality, WayangMind.',
+                  desc: 'MimpiLab, CheritAR, Hoomans.ai, ARVENA, RiaReality, WayangMind, KITARIO.',
                 },
                 {
                   label: 'Our Services',
